@@ -125,3 +125,9 @@ svg text.strong { fill: var(--on); font-size: 16px; }
   .caption { font-size: 21px; line-height: 1.2; }
   .clock { width: 100%; }
 }
+
+/* On short trips the globe is bigger than its frame, so it fades out rather than ending in a straight cut. */
+#glass canvas {
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent);
+  mask-composite: intersect;
+}
