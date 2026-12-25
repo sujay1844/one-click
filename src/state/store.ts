@@ -1,0 +1,37 @@
+import { create } from 'zustand'
+import { buildTimeline, type Settings, type Timeline } from '../engine/timeline'
+
+export const DEFAULT_SETTINGS: Settings = {
+  holdMs: 90,
+  pollingHz: 1000,
+  busyMs: 0,
+  dnsCached: false,
+  warmConnection: false,
+  home: { name: 'New York', lat: 40.71, lon: -74.01 },
+  server: { name: 'London', lat: 51.51, lon: -0.13 },
+  doubleClick: false,
+  useKeys: true,
+  flush: true,
+  drive: 'datacentre',
+  plugPulled: false,
+  refreshHz: 60,
+}
+
+interface State {
+  started: boolean
+  settings: Settings
+  timeline: Timeline
+  start: (holdMs: number) => void
+  change: (changes: Partial<Settings>) => void
+  reset: () => void
+}
+
+const withSettings = (settings: Settings) => ({ settings, timeline: buildTimeline(settings) })
+
+export const useClick = create<State>((set) => ({
+  started: false,
+  ...withSettings(DEFAULT_SETTINGS),
+  start: (holdMs) => set(({ settings }) => ({ started: true, ...withSettings({ ...settings, holdMs }) })),
+  change: (changes) => set(({ settings }) => withSettings({ ...settings, ...changes })),
+  reset: () => set({ started: false, ...withSettings(DEFAULT_SETTINGS) }),
+}))

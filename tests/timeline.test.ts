@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { formatMs, slowed } from '../src/engine/format'
-import { buildTimeline, CHAPTERS, type Settings } from '../src/engine/timeline'
+import { buildTimeline, CHAPTERS, phaseAt, type Settings } from '../src/engine/timeline'
 
 const settings: Settings = {
   holdMs: 90, pollingHz: 1000, busyMs: 0, dnsCached: false, warmConnection: false,
@@ -17,6 +17,15 @@ describe('timeline', () => {
       expect(segment.start).toBeCloseTo(segments[i].start + segments[i].duration)
     })
     expect(segments.reduce((sum, { duration }) => sum + duration, 0)).toBeCloseTo(total)
+  })
+
+  it('moves time forward smoothly through every phase', () => {
+    for (const segment of buildTimeline(settings).segments) {
+      const times = Array.from({ length: 201 }, (_, i) => phaseAt(segment, i / 200).time)
+      expect(times[0]).toBeCloseTo(segment.start)
+      expect(times[200]).toBeCloseTo(segment.start + segment.duration)
+      expect(times.every((time, i) => i === 0 || time >= times[i - 1])).toBe(true)
+    }
   })
 
   it('charges three round trips cold and one warm', () => {
