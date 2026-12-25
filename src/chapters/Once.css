@@ -1,0 +1,3 @@
+svg text.once-number { fill: var(--on); }
+.once-other { fill: none; stroke: var(--on); }
+.once-actions { display: flex; gap: 12px; }

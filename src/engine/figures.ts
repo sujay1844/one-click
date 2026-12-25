@@ -21,6 +21,10 @@ const FLUSH_TEST = {
   title: 'Tanel Poder, Testing low latency writes with pg_test_fsync',
   url: 'https://tanelpoder.com/posts/using-pg-test-fsync-for-testing-low-latency-writes/',
 }
+const TWO_CHOICES = {
+  title: 'Worked out from Mitzenmacher, The Power of Two Choices (2001). Azar and others proved the effect first',
+  url: 'https://www.eecs.harvard.edu/~michaelm/postscripts/tpds2001.pdf',
+}
 const FLASH_SURVEY = { title: 'Survey of 3D NAND flash (2025)', url: 'https://arxiv.org/pdf/2507.10573' }
 
 export const FIGURES = {
@@ -46,6 +50,8 @@ export const FIGURES = {
   }),
   wifiMs: assumed(3, 'ms', 'Your Wi-Fi', 'The median on a large campus network. We found no good study of homes.'),
   balancerMs: assumed(0.1, 'ms', 'A load balancer choosing a server', 'Published figures run from about 0.03 ms to 0.4 ms, depending on the proxy and how busy it is.'),
+  oneChoice: measured(100, '×', 'Time in a shop that is 99% busy, compared with being served at once, joining a random line', TWO_CHOICES),
+  twoChoices: measured(5.4, '×', 'The same, joining the shorter of two random lines', TWO_CHOICES),
   serverMs: assumed(2, 'ms', 'The shop’s own code', 'It depends entirely on the shop.'),
   zoneTripMs: measured(0.3, 'ms', 'A round trip between two machines in one data center zone', {
     title: 'AWS Architecture Blog, Availability Zone affinity',

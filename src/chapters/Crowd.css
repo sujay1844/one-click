@@ -1,0 +1,11 @@
+.crowd-others { fill: var(--quiet); }
+.crowd-looking { fill: none; stroke: var(--on); stroke-width: 2; stroke-dasharray: 5 5; }
+.crowd-server { cursor: pointer; outline: none; }
+.crowd-server .reach { fill: transparent; }
+.crowd-server .box { fill: var(--on); stroke: var(--on); stroke-width: 2; }
+.crowd-server .cross { display: none; stroke: var(--on); stroke-width: 3; }
+.crowd-server:hover .reach { fill: var(--on); fill-opacity: 0.07; }
+.crowd-server:focus-visible .reach { stroke: var(--on); stroke-width: 3; }
+.crowd-server[aria-pressed='true'] .box { fill: none; }
+.crowd-server[aria-pressed='true'] .cross { display: inline; }
+.crowd-server[aria-pressed='true'] text { display: none; }

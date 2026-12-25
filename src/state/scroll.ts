@@ -62,9 +62,10 @@ export const registerSection = (id: ChapterId, element: HTMLElement) => {
 export const usePosition = (listener: Listener) => {
   const latest = useRef(listener)
   latest.current = listener
+  // A control can change what the listener would draw without the page moving.
+  useEffect(() => latest.current(position))
   useEffect(() => {
     const call: Listener = (next) => latest.current(next)
-    call(position)
     listeners.add(call)
     return () => void listeners.delete(call)
   }, [])

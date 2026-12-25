@@ -104,6 +104,13 @@ svg text.strong { fill: var(--on); font-size: 16px; }
 
 .failed { display: grid; place-items: center; min-height: 60vh; padding: var(--gutter); background: var(--ground); }
 
+@media (min-width: 861px) and (max-height: 780px) {
+  .copy { font-size: 15px; line-height: 1.42; }
+  .copy h2 { font-size: clamp(30px, 3.4vw, 46px); margin-bottom: 14px; }
+  .controls { margin-top: 14px; gap: 8px; }
+  .slowed { margin-top: 12px; }
+}
+
 @media (max-width: 860px) {
   .product { bottom: 88px; }
   .chapter { height: auto; min-height: calc(var(--screens) * 70vh); display: grid; }
