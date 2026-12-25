@@ -108,7 +108,7 @@ export const createLampScene = (canvas: HTMLCanvasElement, { lamps = 1, framing 
     renderer.setSize(width, height, false)
     const aspect = width / height
     camera.aspect = aspect
-    camera.position.set(0, 2.1, aspect < 0.8 ? 14 : lamps === 2 ? 13.5 : 10.5)
+    camera.position.set(0, 2.1, aspect < 0.8 ? (lamps === 2 ? 17 : 14) : lamps === 2 ? 13.5 : 10.5)
     camera.lookAt(0, 1.55, 0)
     // Slide the picture, not the camera, so the lamp stays square-on beside the copy.
     if (framing === 'centered') camera.clearViewOffset()

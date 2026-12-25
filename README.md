@@ -28,7 +28,7 @@ Every layer runs working code, in `src/engine`.
 | DNS | An encoder for the actual wire format, checked against the query published in RFC 8484. |
 | TLS | X25519, HKDF and AES-GCM from your browser's Web Crypto. Change one bit and the order really fails to open. |
 | HTTP/2 | Frames and HPACK compression, checked against the worked examples in RFC 7541. |
-| Fiber | A distance model, checked against published round trips between seven pairs of cities. |
+| Fiber | A distance model fitted to published round trips. The tests hold it to within 30% of the real figure on seven routes. |
 | Load balancer | A queue simulation comparing random, round robin and two choices. |
 | Checkout | Idempotency keys and a row lock, with both failures you get without them. |
 | Index | A B-tree that searches, inserts and splits. |

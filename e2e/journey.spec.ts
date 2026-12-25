@@ -137,3 +137,12 @@ test('a bouncing switch sells two lamps, but only without a key', async ({ page 
   await goTo(page, 'ending')
   await expect(page.getByRole('heading', { name: /So is the other one/ })).toBeVisible()
 })
+
+test('asks the network for nothing once the page has loaded', async ({ page }) => {
+  const requests: string[] = []
+  await page.goto('/', { waitUntil: 'networkidle' })
+  page.on('request', (request) => requests.push(request.url()))
+  await page.getByRole('button', { name: /Buy/ }).click()
+  for (const id of [...CHAPTERS, 'ending']) await goTo(page, id)
+  expect(requests).toEqual([])
+})
