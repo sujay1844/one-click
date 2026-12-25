@@ -102,6 +102,8 @@ svg text.strong { fill: var(--on); font-size: 16px; }
 .bytes:focus-visible { outline: 3px solid var(--on); }
 .caption { font-size: 15px; line-height: 1.35; color: var(--on); }
 
+.failed { display: grid; place-items: center; min-height: 60vh; padding: var(--gutter); background: var(--ground); }
+
 @media (max-width: 860px) {
   .product { bottom: 88px; }
   .chapter { height: auto; min-height: calc(var(--screens) * 70vh); display: grid; }

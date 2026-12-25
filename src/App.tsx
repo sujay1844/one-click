@@ -14,6 +14,7 @@ import { Shop } from './chapters/Shop'
 import { Switch } from './chapters/Switch'
 import { Target } from './chapters/Target'
 import { useClick } from './state/store'
+import { Boundary } from './ui/Boundary'
 import { Clock } from './ui/Clock'
 import { Receipt } from './ui/Receipt'
 
@@ -25,7 +26,7 @@ export const App = () => {
     <>
       <main>
         <Shop />
-        {started && JOURNEY.map((Layer, index) => <Layer key={index} />)}
+        {started && JOURNEY.map((Layer, index) => <Boundary key={index}><Layer /></Boundary>)}
         {started && <Ending />}
       </main>
       {started && <><Clock /><Receipt /></>}
