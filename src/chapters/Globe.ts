@@ -64,7 +64,7 @@ export const drawGlobe = (canvas: HTMLCanvasElement, home: Place, server: Place,
     context.font = '600 16px "Archivo Variable", sans-serif'
     const textWidth = context.measureText(place.name).width
     const start = Math.max(8, Math.min(width - textWidth - 8, leftward ? x - textWidth - 16 : x + 16))
-    context.fillStyle = '#04303d'
+    context.fillStyle = '#032a36'
     context.fillRect(start - 6, y - 13, textWidth + 12, 26)
     context.fillStyle = COLORS.route
     context.textBaseline = 'middle'

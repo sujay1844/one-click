@@ -22,7 +22,7 @@ button { font: inherit; color: inherit; }
 .ground-shop { --ground: #e3e8ec; --on: #12161c; --quiet: #4d5762; }
 .ground-mouse { --ground: #c3c8ca; --on: #14181b; --quiet: #434b50; }
 .ground-browser { --ground: #ffffff; --on: #12161c; --quiet: #56606a; }
-.ground-sea { --ground: #04303d; --on: #e9f5f6; --quiet: #9cc1c8; }
+.ground-sea { --ground: #032a36; --on: #e9f5f6; --quiet: #9cc1c8; }
 .ground-rack { --ground: #1b1f24; --on: #eef1f3; --quiet: #a3adb6; }
 .ground-silicon { --ground: #2c1138; --on: #f8ecfb; --quiet: #cba9d6; }
 

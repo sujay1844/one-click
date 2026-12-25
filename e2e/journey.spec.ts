@@ -92,6 +92,7 @@ test('the replay takes as long as the receipt says', async ({ page }) => {
 test('has no accessibility violations in any layer', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'one engine is enough')
   test.slow()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await buy(page)
   const found: string[] = []
   for (const id of [...CHAPTERS, 'ending']) {
