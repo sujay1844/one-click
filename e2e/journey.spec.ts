@@ -1,0 +1,106 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+import { CHAPTERS } from '../src/engine/timeline'
+
+const watchForErrors = (page: Page) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
+  return errors
+}
+
+const goTo = async (page: Page, id: string, progress = 0.5) => {
+  await page.evaluate(([chapter, p]) => {
+    const section = document.getElementById(chapter as string)!
+    scrollTo(0, section.offsetTop + (section.offsetHeight - innerHeight) * (p as number))
+  }, [id, progress])
+  await page.waitForTimeout(120)
+}
+
+const buy = async (page: Page) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: /Buy/ }).click({ delay: 120 })
+  await expect(page.locator('#switch')).toBeAttached()
+}
+
+test('nothing below the shop exists until you press Buy', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('#switch')).toHaveCount(0)
+  await buy(page)
+  await expect(page.getByText(/You held the button for/)).toBeVisible()
+})
+
+test('time only moves forward as you scroll, through every layer, without errors', async ({ page }) => {
+  const errors = watchForErrors(page)
+  await buy(page)
+  let last = -1
+  for (const id of CHAPTERS) {
+    for (const progress of [0.05, 0.5, 0.95]) {
+      await goTo(page, id, progress)
+      const time = Number.parseFloat((await page.locator('.clock').textContent())!)
+      expect(time, `${id} at ${progress}`).toBeGreaterThanOrEqual(last)
+      last = time
+    }
+  }
+  await goTo(page, 'ending')
+  await expect(page.getByRole('heading', { name: 'It’s on' })).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('works from the keyboard and times the key press', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'no keyboard')
+  await page.goto('/')
+  await page.getByRole('button', { name: /Buy/ }).focus()
+  await page.keyboard.press('Space', { delay: 150 })
+  const held = Number((await page.locator('.held strong').textContent())!.replace(' ms', ''))
+  expect(held).toBeGreaterThan(120)
+  expect(held).toBeLessThan(600)
+})
+
+test('an open connection takes the secret off the receipt', async ({ page }) => {
+  await buy(page)
+  await goTo(page, 'secret')
+  await page.locator('#secret').getByText('Already open').click()
+  await expect(page.locator('#secret').getByText(/so you skip all of this/)).toBeVisible()
+})
+
+test('one changed bit makes the shop refuse the order', async ({ page }) => {
+  await buy(page)
+  await goTo(page, 'bytes', 0.9)
+  await page.getByRole('button', { name: 'Change one bit on the way' }).click()
+  await expect(page.getByText('the shop refuses the whole message')).toBeVisible()
+  await page.getByRole('button', { name: 'Put the bit back' }).click()
+  await expect(page.getByText('finds your order intact')).toBeVisible()
+})
+
+test('the replay takes as long as the receipt says', async ({ page }) => {
+  await buy(page)
+  await goTo(page, 'ending')
+  const total = Number.parseFloat((await page.locator('.clock').textContent())!)
+  const button = page.getByRole('button', { name: 'Watch it at real speed' })
+  const took = await button.evaluate(async (element: HTMLButtonElement) => {
+    const began = performance.now()
+    element.click()
+    await new Promise((resolve) => setTimeout(resolve, 60))
+    while (element.disabled) await new Promise((resolve) => setTimeout(resolve, 5))
+    return performance.now() - began
+  })
+  expect(took).toBeGreaterThan(total - 20)
+  expect(took).toBeLessThan(total + 400)
+})
+
+test('has no accessibility violations in any layer', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'one engine is enough')
+  test.slow()
+  await buy(page)
+  for (const id of [...CHAPTERS, 'ending']) {
+    await goTo(page, id, 0.95)
+    const { violations } = await new AxeBuilder({ page }).include(`#${id}`).analyze()
+    expect(violations.map(({ id: rule, nodes }) => `${id}: ${rule}: ${nodes[0].html.slice(0, 120)}`)).toEqual([])
+  }
+})
+
+test('never scrolls sideways', async ({ page }) => {
+  await buy(page)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+})

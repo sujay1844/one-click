@@ -85,10 +85,10 @@ export const buildTimeline = (settings: Settings): Timeline => {
     ],
     queue: ['Waiting in line', ['wait', busyMs]],
     target: ['Finding the button', ['hit', FIGURES.hitTestMs.value], ['handle', FIGURES.handlerMs.value]],
-    name: ['Looking up the address', ['ask', warmConnection ? 0 : LOOKUP_MS[addressKnownBy]]],
+    name: ['Finding the shop', ['ask', warmConnection ? 0 : LOOKUP_MS[addressKnownBy]]],
     // TCP costs one round trip and TLS 1.3 costs another before the request can leave.
     secret: [
-      'Agreeing on a secret',
+      'Sharing a secret',
       ['connect', warmConnection ? 0 : roundTrip],
       ['agree', warmConnection ? 0 : roundTrip + FIGURES.cryptoMs.value],
     ],
@@ -100,7 +100,7 @@ export const buildTimeline = (settings: Settings): Timeline => {
     promise: ['Making a promise', ['flush', flushMs(settings)]],
     electrons: ['Trapping electrons', ['program', 0]],
     light: [
-      'Glass, back, and light',
+      'Glass, and light',
       ['travel', roundTrip / 2],
       ['render', FIGURES.renderMs.value],
       ['display', refreshHz === 60 ? FIGURES.display60Ms.value : FIGURES.display120Ms.value],

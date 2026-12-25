@@ -1,0 +1,4 @@
+.light, .light canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.light canvas { transition: opacity 250ms; }
+.light[data-phase='travel'] canvas:last-child, .light:not([data-phase='travel']) canvas:first-child { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .light canvas { transition: none; } }

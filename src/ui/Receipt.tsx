@@ -30,7 +30,7 @@ export const Receipt = () => {
             </li>
           ))}
         </ol>
-        <p className="receipt-total"><span>So far</span><span>{formatMs(soFar)}</span></p>
+        <p className="receipt-total"><span>{reached === CHAPTERS.length - 1 ? 'Total' : 'So far'}</span><span>{formatMs(soFar)}</span></p>
       </div>
     </aside>
   )

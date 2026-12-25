@@ -1,0 +1,32 @@
+.ending { position: relative; height: 100dvh; min-height: 620px; overflow: hidden; background: #e3e8ec; color: var(--ink); --on: var(--ink); --ground: #e3e8ec; }
+.ending.is-lit { color: #fff; --on: #fff; --ground: #14181e; background: #14181e; }
+.ending canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ending-copy { position: absolute; left: var(--gutter); top: 50%; transform: translateY(-54%); width: min(420px, 34%); display: grid; gap: 14px; }
+.ending-copy h2 { font-size: clamp(52px, 7vw, 112px); line-height: 0.88; font-weight: 800; font-stretch: 62%; letter-spacing: -0.02em; margin-bottom: 8px; }
+.ending-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.ending-actions .action + .action { background: transparent; color: var(--on); }
+.to-scale { position: absolute; left: var(--gutter); right: calc(var(--receipt-width) + 24px); bottom: 0; height: 46px; }
+.to-scale-parts { display: flex; height: 100%; font-size: 13px; }
+.to-scale-parts span { flex: none; overflow: hidden; white-space: nowrap; box-shadow: inset 1px 0 var(--on); }
+.to-scale-parts i { display: block; padding: 14px 8px; font-style: normal; }
+.to-scale-playhead { position: absolute; inset: 0 0 auto; height: 6px; background: var(--click); transform-origin: left; }
+
+.sources { padding: 96px calc(var(--receipt-width) + 40px) 120px var(--gutter); }
+.sources h2 { font-size: clamp(34px, 4vw, 56px); line-height: 1; font-weight: 800; font-stretch: 80%; margin-bottom: 20px; }
+.sources > p { max-width: 62ch; margin-bottom: 12px; }
+.sources dl { margin: 40px 0 0; max-width: 980px; }
+.sources dl div { display: grid; grid-template-columns: 1.1fr 90px 1.4fr; gap: 20px; padding: 12px 0; border-top: 1px solid var(--quiet); font-size: 15px; line-height: 1.4; }
+.sources dd { margin: 0; }
+.sources dd:nth-of-type(1) { font-family: var(--mono); }
+.sources a { color: inherit; text-underline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .ending { height: auto; min-height: 100dvh; padding: 48dvh var(--gutter) 150px; }
+  .ending canvas { height: 72dvh; }
+  .ending-copy { position: relative; left: auto; top: auto; transform: none; width: auto; }
+  .to-scale { left: 0; right: 0; bottom: 60px; }
+  .to-scale-parts { font-size: 0; }
+  .sources { padding: 64px var(--gutter) 120px; }
+  .sources dl div { grid-template-columns: 1fr auto; gap: 4px 16px; }
+  .sources dd:nth-of-type(2) { grid-column: 1 / -1; color: var(--quiet); }
+}

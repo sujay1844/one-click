@@ -1,6 +1,7 @@
 import { Bytes } from './chapters/Bytes'
 import { Crowd } from './chapters/Crowd'
 import { Electrons } from './chapters/Electrons'
+import { Ending } from './chapters/Ending'
 import { Glass } from './chapters/Glass'
 import { Light } from './chapters/Light'
 import { Name } from './chapters/Name'
@@ -25,6 +26,7 @@ export const App = () => {
       <main>
         <Shop />
         {started && JOURNEY.map((Layer, index) => <Layer key={index} />)}
+        {started && <Ending />}
       </main>
       {started && <><Clock /><Receipt /></>}
     </>

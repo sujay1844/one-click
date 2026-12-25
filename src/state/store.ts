@@ -39,3 +39,6 @@ export const useClick = create<State>((set) => ({
   change: (changes) => set(({ settings }) => withSettings({ ...settings, ...changes })),
   reset: () => set({ started: false, ...withSettings(DEFAULT_SETTINGS) }),
 }))
+
+// Lets the screenshot script and end-to-end tests set up a story without scrolling through it.
+if (import.meta.env.DEV) Object.assign(window, { oneClick: useClick })

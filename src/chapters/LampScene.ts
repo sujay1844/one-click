@@ -1,5 +1,5 @@
 import {
-  ACESFilmicToneMapping, AmbientLight, Color, CylinderGeometry, DirectionalLight, DoubleSide, LatheGeometry, Mesh,
+  ACESFilmicToneMapping, AmbientLight, Color, CylinderGeometry, DirectionalLight, DoubleSide, Group, LatheGeometry, Mesh,
   MeshStandardMaterial, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, PointLight, Scene, SphereGeometry,
   SpotLight, Vector2, WebGLRenderer,
 } from 'three'
@@ -15,8 +15,17 @@ export interface LampScene {
   dispose: () => void
 }
 
-export const createLampScene = (canvas: HTMLCanvasElement): LampScene => {
-  const renderer = new WebGLRenderer({ canvas, antialias: true })
+interface Options {
+  /** Two, if you were charged twice. */
+  lamps?: 1 | 2
+  /** Leave room for copy beside the lamp, or put it in the middle of the picture. */
+  framing?: 'beside-copy' | 'centered'
+  /** For a canvas that is not on the page. */
+  size?: [width: number, height: number]
+}
+
+export const createLampScene = (canvas: HTMLCanvasElement, { lamps = 1, framing = 'beside-copy', size }: Options = {}): LampScene => {
+  const renderer = new WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: Boolean(size) })
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = PCFSoftShadowMap
@@ -49,8 +58,7 @@ export const createLampScene = (canvas: HTMLCanvasElement): LampScene => {
   shade.position.y = 2.25
   const bulb = new Mesh(new SphereGeometry(0.24, 48, 32), glass)
   bulb.position.y = 2.4
-  const lamp = [base, stem, shade]
-  lamp.forEach((mesh) => { mesh.castShadow = true; mesh.receiveShadow = true })
+  ;[base, stem, shade].forEach((mesh) => { mesh.castShadow = true; mesh.receiveShadow = true })
 
   const day = new DirectionalLight('#ffffff', 2.6)
   day.position.set(-5, 8, 6)
@@ -59,12 +67,25 @@ export const createLampScene = (canvas: HTMLCanvasElement): LampScene => {
   day.shadow.radius = 8
   Object.assign(day.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 })
   const ambient = new AmbientLight('#dfe8f2', 1.5)
-  const glow = new PointLight(CLICK, 0, 14, 1.6)
+  const glow = new PointLight('#ff7d38', 0, 14, 1.6)
   glow.position.y = 2.2
-  const pool = new SpotLight('#ff8a52', 0, 12, 1.15, 0.6, 1.4)
+  const pool = new SpotLight('#ffa062', 0, 12, 1.15, 0.6, 1.4)
   pool.position.y = 2.45
   pool.target.position.set(0, 0, 0)
-  scene.add(table, wall, ...lamp, bulb, day, ambient, glow, pool, pool.target)
+  const lamp = new Group().add(base, stem, shade, bulb, glow, pool, pool.target)
+  scene.add(table, wall, day, ambient, lamp)
+  if (lamps === 2) {
+    const second = lamp.clone()
+    lamp.position.x = -1.3
+    second.position.x = 1.3
+    scene.add(second)
+  }
+  const lights: { glow: PointLight; pool: SpotLight }[] = scene.children
+    .filter((child) => child instanceof Group)
+    .map((group) => ({
+      glow: group.children.find((child) => child instanceof PointLight)!,
+      pool: group.children.find((child) => child instanceof SpotLight)!,
+    }))
 
   let amount = 0
   const render = () => renderer.render(scene, camera)
@@ -75,21 +96,21 @@ export const createLampScene = (canvas: HTMLCanvasElement): LampScene => {
     day.intensity = 2.6 * (1 - amount * 0.94)
     ambient.intensity = 1.5 * (1 - amount * 0.8)
     glass.emissiveIntensity = amount * 4
-    glow.intensity = amount * 14
-    pool.intensity = amount * 60
+    lights.forEach((each) => { each.glow.intensity = amount * 14; each.pool.intensity = amount * 60 })
     render()
   }
 
   const resize = () => {
-    const { clientWidth: width, clientHeight: height } = canvas
+    const [width, height] = size ?? [canvas.clientWidth, canvas.clientHeight]
     if (!width || !height) return
     renderer.setSize(width, height, false)
     const aspect = width / height
     camera.aspect = aspect
-    camera.position.set(0, 2.1, aspect < 0.8 ? 14 : 10.5)
+    camera.position.set(0, 2.1, aspect < 0.8 ? 14 : lamps === 2 ? 13.5 : 10.5)
     camera.lookAt(0, 1.55, 0)
     // Slide the picture, not the camera, so the lamp stays square-on beside the copy.
-    if (aspect >= 0.8) camera.setViewOffset(width, height, -width * 0.12, 0, width, height)
+    if (framing === 'centered') camera.clearViewOffset()
+    else if (aspect >= 0.8) camera.setViewOffset(width, height, -width * (lamps === 2 ? 0.07 : 0.12), 0, width, height)
     else camera.setViewOffset(width, height, 0, height * 0.14, width, height)
     camera.updateProjectionMatrix()
     render()
