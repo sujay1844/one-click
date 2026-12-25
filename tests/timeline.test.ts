@@ -55,7 +55,7 @@ describe('timeline', () => {
 
 describe('formatting', () => {
   it('picks readable units', () => {
-    expect([0, 0.0004, 0.05, 1.5, 90, 312, 1400].map(formatMs)).toEqual(['0', '400 ns', '50.0 µs', '1.50 ms', '90.0 ms', '312 ms', '1.40 s'])
+    expect([0, 0.0004, 0.05, 1.5, 90, 312, 1400].map(formatMs)).toEqual(['0', '400 ns', '50 µs', '1.5 ms', '90 ms', '312 ms', '1.4 s'])
   })
 
   it('stretches time a million times', () => {

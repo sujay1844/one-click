@@ -78,7 +78,7 @@ export const buildTimeline = (settings: Settings): Timeline => {
       'Your finger',
       ['bounce', Math.min(holdMs, FIGURES.bounceMs.value)],
       ['hold', Math.max(0, holdMs - FIGURES.bounceMs.value)],
-      ['report', 500 / pollingHz + FIGURES.osInputMs.value],
+      ['report', FIGURES.releaseMs.value + 500 / pollingHz + FIGURES.osInputMs.value],
     ],
     queue: ['Waiting in line', ['wait', busyMs]],
     target: ['Finding the button', ['hit', FIGURES.hitTestMs.value], ['handle', FIGURES.handlerMs.value]],
@@ -100,7 +100,7 @@ export const buildTimeline = (settings: Settings): Timeline => {
       'Glass, back, and light',
       ['travel', roundTrip / 2],
       ['render', FIGURES.renderMs.value],
-      ['refresh', 500 / refreshHz + FIGURES.pixelMs.value],
+      ['display', refreshHz === 60 ? FIGURES.display60Ms.value : FIGURES.display120Ms.value],
     ],
   }
 

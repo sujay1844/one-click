@@ -1,4 +1,4 @@
-const trim = (value: number) => (value >= 100 ? value.toFixed(0) : value >= 10 ? value.toFixed(1) : value.toFixed(2))
+const trim = (value: number) => String(Number(value.toFixed(value >= 100 ? 0 : value >= 10 ? 1 : 2)))
 
 export const formatMs = (ms: number) => {
   if (ms === 0) return '0'

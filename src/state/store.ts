@@ -1,10 +1,11 @@
 import { create } from 'zustand'
+import { FIGURES } from '../engine/figures'
 import { buildTimeline, type Settings, type Timeline } from '../engine/timeline'
 
 export const DEFAULT_SETTINGS: Settings = {
-  holdMs: 90,
-  pollingHz: 1000,
-  busyMs: 0,
+  holdMs: FIGURES.holdMs.value,
+  pollingHz: 125,
+  busyMs: 24,
   dnsCached: false,
   warmConnection: false,
   home: { name: 'New York', lat: 40.71, lon: -74.01 },

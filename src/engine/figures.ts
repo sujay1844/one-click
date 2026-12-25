@@ -9,12 +9,24 @@ export interface Figure {
 
 const figure = (value: number, unit: string, what: string): Figure => ({ value, unit, what, source: null })
 
+const measured = (value: number, unit: string, what: string, source: { title: string; url: string }): Figure => ({ value, unit, what, source })
+
+const assumed = (value: number, unit: string, what: string, assumption: string): Figure => ({ value, unit, what, source: null, assumption })
+
+const LATENCY_STUDY = {
+  title: 'Casiez and others, Characterizing Latency in Touch and Button-Equipped Interactive Systems (2017)',
+  url: 'https://www.thomaspietrzak.com/bibliography/casiez17.pdf',
+}
+
 export const FIGURES = {
-  bounceMs: figure(1.6, 'ms', 'Contact bounce when a switch closes'),
-  holdMs: figure(90, 'ms', 'How long a person holds a mouse button down'),
-  osInputMs: figure(1, 'ms', 'Operating system and browser process handing over the event'),
-  hitTestMs: figure(0.1, 'ms', 'Finding which element is under the pointer'),
-  handlerMs: figure(1.5, 'ms', 'Running the shop page’s click handler'),
+  bounceMs: measured(1.6, 'ms', 'Contact bounce when a switch closes, on average', {
+    title: 'Jack Ganssle, A Guide to Debouncing', url: 'https://my.eng.utah.edu/%7Ecs5780/debouncing.pdf',
+  }),
+  holdMs: assumed(100, 'ms', 'How long a person holds a mouse button down', 'Used only if we could not time you. One site’s logs put most clicks between 80 and 160 ms.'),
+  releaseMs: assumed(5, 'ms', 'The mouse making sure the button is really up', 'Mouse makers do not publish this. 5 ms is the default in QMK, an open source keyboard firmware.'),
+  osInputMs: measured(1, 'ms', 'The operating system passing the event to an app', LATENCY_STUDY),
+  hitTestMs: assumed(0.1, 'ms', 'Finding which element is under the pointer', 'We found no published figure. It depends on the page.'),
+  handlerMs: assumed(2, 'ms', 'Running the shop page’s click handler', 'A small handler. Many real ones take far longer.'),
   dnsMs: figure(20, 'ms', 'Asking a nearby resolver that already knows the answer'),
   cryptoMs: figure(0.3, 'ms', 'Key agreement and certificate checks'),
   encodeMs: figure(0.05, 'ms', 'Compressing and sealing the request'),
@@ -27,6 +39,7 @@ export const FIGURES = {
   flushDatacentreMs: figure(0.03, 'ms', 'Flushing the log to a drive with capacitors'),
   flushConsumerMs: figure(1.5, 'ms', 'Flushing the log to a laptop drive'),
   programMs: figure(0.6, 'ms', 'Programming one page of flash'),
-  renderMs: figure(4, 'ms', 'Style, layout, paint and composite'),
-  pixelMs: figure(3, 'ms', 'A liquid crystal pixel changing'),
+  renderMs: assumed(3, 'ms', 'Style, layout and paint for one small change', 'It depends on the page.'),
+  display60Ms: measured(34.8, 'ms', 'From an app drawing to light leaving a 60 Hz screen', LATENCY_STUDY),
+  display120Ms: measured(19.2, 'ms', 'From an app drawing to light leaving a 120 Hz screen', LATENCY_STUDY),
 } satisfies Record<string, Figure>

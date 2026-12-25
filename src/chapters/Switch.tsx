@@ -72,7 +72,8 @@ export const Switch = () => {
       body={
         <>
           <p>Under the mouse button is a strip of springy metal. Your finger pushes it onto a contact, and it bounces, opening and closing the circuit several times before it settles.</p>
-          <p>The mouse reports the first touch, then ignores the rest for a moment. As mice wear out they bounce for longer, which is why old ones start to double-click.</p>
+          <p>So the mouse has to ignore the extra touches. If a worn switch bounces for longer than it allows, one press becomes two.</p>
+          <p>The mouse never says “click”. It says <code>01 00 00</code> for button down and <code>00 00 00</code> for button up. Only when you let go does the browser call it a click.</p>
         </>
       }
       controls={
