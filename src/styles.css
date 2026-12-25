@@ -107,7 +107,8 @@ svg text.strong { fill: var(--on); font-size: 16px; }
   .chapter { height: auto; min-height: calc(var(--screens) * 70vh); display: grid; }
   .stage { position: static; height: auto; overflow: visible; }
   .scene { position: sticky; z-index: 1; inset: 0 auto auto 0; height: 46dvh; background: var(--ground); }
-  .copy { position: relative; left: auto; top: auto; transform: none; width: auto; padding: 20px var(--gutter) 160px; }
+  /* Scrolls until its last control clears the clock, then stays put while the scene plays on. */
+  .copy { position: sticky; left: auto; top: min(46dvh, calc(100dvh - var(--copy-height, 0px) - 48px)); transform: none; width: auto; padding: 20px var(--gutter) 28px; }
   .receipt { display: none; }
   svg text, svg text.strong { font-size: 21px; }
   .caption { font-size: 21px; line-height: 1.2; }

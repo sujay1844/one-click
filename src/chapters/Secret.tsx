@@ -16,7 +16,7 @@ const MESSAGES = [
   { text: 'Here is my half, and my ID', from: SHOP, y: 310, watched: 'The other half, in the open' },
 ]
 
-const short = (bytes?: Uint8Array) => (bytes ? toHex(bytes.slice(0, 6)).join(' ') : '…')
+const short = (bytes?: Uint8Array) => (bytes ? toHex(bytes.slice(0, 5)).join(' ') : '…')
 
 export const Secret = () => {
   const { settings: { warmConnection }, timeline: { roundTrip }, change } = useClick()

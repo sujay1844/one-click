@@ -25,8 +25,14 @@ const titleWidth = (ms: number) => {
 
 export const Chapter = ({ id, ground, title, body, controls, screens = 3, children }: Props) => {
   const section = useRef<HTMLElement>(null)
+  const copy = useRef<HTMLDivElement>(null)
   const duration = useClick(({ timeline }) => timeline.segments.find((s) => s.chapter === id)!.duration)
   useEffect(() => registerSection(id, section.current!), [id])
+  useEffect(() => {
+    const observer = new ResizeObserver(() => section.current!.style.setProperty('--copy-height', `${copy.current!.offsetHeight}px`))
+    observer.observe(copy.current!)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <section
@@ -38,7 +44,7 @@ export const Chapter = ({ id, ground, title, body, controls, screens = 3, childr
     >
       <div className="stage">
         <div className="scene">{children}</div>
-        <div className="copy">
+        <div className="copy" ref={copy}>
           <h2 id={`${id}-title`}>{title}</h2>
           <div className="body">{body}</div>
           {controls && <div className="controls">{controls}</div>}
