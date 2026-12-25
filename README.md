@@ -4,6 +4,16 @@ Press Buy on a lamp. Then scroll, and follow that click a million times slower, 
 
 The lamp switches on when your order is confirmed. Whether it stays on depends on what you did along the way.
 
+[![A cursor presses Buy, the lamp comes on, then the same click is followed through the mouse, the ocean and the database](docs/media/preview.webp)](docs/media/one-click.mp4)
+
+[Watch the whole demo](docs/media/one-click.mp4), 68 seconds, with sound.
+
+| | |
+| --- | --- |
+| ![A metal contact bouncing inside a mouse switch, with its voltage drawn below](docs/media/switch.jpg)<br>**Mouse switch.** Metal bounces before it settles. | ![A globe with the order part of the way from London to Virginia](docs/media/ocean.jpg)<br>**Fiber.** The order crosses the Atlantic. |
+| ![A tree of database pages with a path down to product 500](docs/media/index.jpg)<br>**Index.** Three pages down to your lamp. | ![The order as bytes in memory and on a drive, above a button that says Pull the plug](docs/media/power-cut.jpg)<br>**Commit.** Pull the plug and see what survives. |
+| ![Rows of purple columns with four orange rings, the flash cells holding the order](docs/media/flash.jpg)<br>**Flash.** The order becomes trapped electrons. | ![Red, green and blue stripes, changing from the top down](docs/media/pixels.jpg)<br>**Screen.** The picture changes a row at a time. |
+
 ## Run it
 
 ```bash
