@@ -4,7 +4,7 @@ Press Buy on a lamp. Then scroll, and follow that click a million times slower, 
 
 The lamp switches on when your order is confirmed. Whether it stays on depends on what you did along the way.
 
-https://github.com/user-attachments/assets/18b0ca6a-8ef1-4b83-a7f1-00f15d584c65
+https://github.com/user-attachments/assets/02e0bc4e-6f36-4ba0-bca8-49132138e2e7
 
 The demo is 68 seconds, with sound. If it does not play here, [open the file](docs/media/one-click.mp4).
 
