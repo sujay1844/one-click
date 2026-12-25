@@ -117,3 +117,47 @@ export const recover = (database: Database): Recovery => {
     lost: database.acknowledged.filter((id) => !survivors.has(id)),
   }
 }
+
+/** Log files are made in advance and full of zeros, so a torn record runs into blank space, not the end of the file. */
+export const withBlankSpace = (database: Database, bytes: number): Database => ({
+  ...database,
+  disk: concat(database.disk, new Uint8Array(bytes)),
+})
+
+/** The checksum a record claims to have, and the one its bytes really give. Null if there is no record there. */
+export const checksumsAt = (log: Uint8Array, offset: number) => {
+  if (offset + HEADER_BYTES > log.length) return null
+  const view = new DataView(log.buffer, log.byteOffset, log.byteLength)
+  const length = view.getUint32(offset)
+  if (length === 0) return null
+  const start = offset + HEADER_BYTES
+  return { claimed: view.getUint32(offset + 4), actual: crc32c(log.subarray(start, start + length)) }
+}
+
+/** When each thing happens to an order, as a share of the whole commit. */
+export const COMMIT = {
+  appended: 0.12,
+  flushed: 0.66,
+  repliesAt: (waits: boolean) => (waits ? 0.7 : 0.18),
+}
+
+/** How many bytes are in flight at once. */
+const IN_FLIGHT = 4
+
+/** How far byte `index` of `count` has got on its way to the drive, 0 to 1. */
+export const byteTravel = (progress: number, index: number, count: number) => {
+  const flushing = (progress - COMMIT.appended) / (COMMIT.flushed - COMMIT.appended)
+  return Math.min(1, Math.max(0, (flushing * (count - 1 + IN_FLIGHT) - index) / IN_FLIGHT))
+}
+
+/** The database at one moment while `row` is being committed, and how much of its record has reached the drive. */
+export const commitAt = (before: Database, row: OrderRow, progress: number, waits: boolean) => {
+  if (progress < COMMIT.appended) return { database: before, bytesWritten: 0 }
+  const appended = append(before, row)
+  const count = appended.buffer.length
+  const bytesWritten = waits
+    ? Array.from({ length: count }, (_, index) => byteTravel(progress, index, count)).filter((travel) => travel === 1).length
+    : 0
+  if (progress < COMMIT.repliesAt(waits)) return { database: appended, bytesWritten }
+  return { database: acknowledge(waits ? flush(appended) : appended, row.id), bytesWritten }
+}

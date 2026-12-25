@@ -107,3 +107,33 @@ test('never scrolls sideways', async ({ page }) => {
   await buy(page)
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
 })
+
+test('a power cut without waiting for the drive loses your lamp', async ({ page }) => {
+  await buy(page)
+  await goTo(page, 'promise', 0.95)
+  await page.locator('#promise').getByRole('radio', { name: 'No', exact: true }).check()
+  await page.getByRole('button', { name: 'Pull the plug' }).click()
+  await goTo(page, 'ending')
+  await expect(page.getByRole('heading', { name: 'It went dark again' })).toBeVisible()
+})
+
+test('the same power cut is harmless if the shop waited', async ({ page }) => {
+  await buy(page)
+  await goTo(page, 'promise', 0.95)
+  await page.getByRole('button', { name: 'Pull the plug' }).click()
+  await goTo(page, 'ending')
+  await expect(page.getByRole('heading', { name: 'It’s on', exact: true })).toBeVisible()
+})
+
+test('a bouncing switch sells two lamps, but only without a key', async ({ page }) => {
+  await buy(page)
+  await goTo(page, 'switch')
+  await page.getByLabel('Ignore bounces for').fill('0')
+  await expect(page.getByText(/The computer sees \d presses/)).toBeVisible()
+  await goTo(page, 'ending')
+  await expect(page.getByRole('heading', { name: 'It’s on', exact: true })).toBeVisible()
+  await goTo(page, 'once')
+  await page.locator('#once').getByLabel('No key').check()
+  await goTo(page, 'ending')
+  await expect(page.getByRole('heading', { name: /So is the other one/ })).toBeVisible()
+})

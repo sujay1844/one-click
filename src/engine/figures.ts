@@ -58,6 +58,10 @@ export const FIGURES = {
     url: 'https://aws.amazon.com/blogs/architecture/improving-performance-and-reducing-cost-using-availability-zone-affinity/',
   }),
   queryMs: measured(0.04, 'ms', 'Finding one row by its key, with the pages already in memory', NAPKIN),
+  leafEntries: measured(367, '', 'Entries on a full bottom page of a PostgreSQL index', {
+    title: 'PostgreSQL documentation, pageinspect', url: 'https://www.postgresql.org/docs/current/pageinspect.html',
+  }),
+  innerEntries: assumed(285, '', 'Entries on an inner page of the same index', 'Worked out from PostgreSQL’s source, which fills inner pages to 70%.'),
   ssdReadMs: measured(0.075, 'ms', 'Reading one page from a data center SSD', {
     title: 'Solidigm D7-P5520 specifications', url: 'https://solidigm.com/products/data-center/d7/p5520.html',
   }),

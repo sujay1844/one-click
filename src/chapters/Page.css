@@ -1,0 +1,14 @@
+.tree-page rect, .tree-page g { transition: transform 350ms, width 350ms; }
+.tree-page .just-split { stroke-width: 4; }
+.zoom { fill: var(--on); opacity: 0.09; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-page rect, .tree-page g { transition: none; }
+}
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+@media (max-height: 820px) and (min-width: 861px) {
+  #page h2 { font-size: 44px; margin-bottom: 14px; }
+  #page .controls { margin-top: 16px; }
+  #page .slowed { margin-top: 12px; }
+}

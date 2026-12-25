@@ -1,3 +1,5 @@
+import { FIGURES } from './figures'
+
 export interface Leaf {
   kind: 'leaf'
   id: number
@@ -126,3 +128,25 @@ export const levels = (tree: Tree): Node[][] => {
 /** Pages read to reach one row, given how many keys fit on a page. */
 export const depthFor = (rows: number, fanOut: number) =>
   rows <= 1 ? 1 : Math.max(1, Math.ceil(Math.log(rows) / Math.log(fanOut) - 1e-9))
+
+/** A PostgreSQL index on 64-bit numbers, with its default page size and fill. */
+export const FULL_SIZE = { pageBytes: 8192, leafEntries: FIGURES.leafEntries.value, innerEntries: FIGURES.innerEntries.value }
+
+export interface Stop {
+  /** How many pages this level has, and which of them is on the route. */
+  pages: number
+  page: number
+  /** How many entries that page holds, and which of them to follow. */
+  entries: number
+  slot: number
+}
+
+const stopsAbove = (total: number, index: number, capacity: number): Stop[] => {
+  const pages = Math.ceil(total / capacity)
+  const page = Math.floor(index / capacity)
+  const stop = { pages, page, entries: Math.min(capacity, total - page * capacity), slot: index % capacity }
+  return pages === 1 ? [stop] : [...stopsAbove(pages, page, FULL_SIZE.innerEntries), stop]
+}
+
+/** The route from the root to one row of a full-size index, found by counting so a billion rows need not be stored. */
+export const routeTo = (rows: number, row: number) => stopsAbove(rows, row, FULL_SIZE.leafEntries)
