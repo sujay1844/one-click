@@ -120,6 +120,7 @@ export const createElectronsScene = (canvas: HTMLCanvasElement, focus: number): 
   renderer.setPixelRatio(2)
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = PCFShadowMap
+  renderer.shadowMap.autoUpdate = false
 
   const scene = new Scene()
   const fog = new Fog('#3c1b4b')
@@ -177,12 +178,16 @@ export const createElectronsScene = (canvas: HTMLCanvasElement, focus: number): 
 
   const linings = new Group()
   linings.position.y = CUT
-  // Only the reader's cell and its neighbors are ever seen close up, so only they get smooth curves.
-  RINGS.forEach((ring, i) => linings.add(
-    instanced(ringGeometry(ring, 128), ringMaterials[i], [ALL_CHANNELS[focus]]),
-    instanced(ringGeometry(ring, 80), ringMaterials[i], ALL_CHANNELS.slice(0, 2 * COLUMNS).toSpliced(focus, 1)),
-    instanced(ringGeometry(ring, 28), ringMaterials[i], ALL_CHANNELS.slice(2 * COLUMNS)),
-  ))
+  // Only the reader's cell and its neighbors are ever seen close up, so only they get smooth curves and shadows.
+  RINGS.forEach((ring, i) => {
+    const distant = instanced(ringGeometry(ring, 28), ringMaterials[i], ALL_CHANNELS.slice(2 * COLUMNS))
+    distant.castShadow = false
+    linings.add(
+      instanced(ringGeometry(ring, 128), ringMaterials[i], [ALL_CHANNELS[focus]]),
+      instanced(ringGeometry(ring, 80), ringMaterials[i], ALL_CHANNELS.slice(0, 2 * COLUMNS).toSpliced(focus, 1)),
+      distant,
+    )
+  })
   lower.add(linings)
 
   const mark = instanced(new CylinderGeometry(RADIUS + 0.015, RADIUS + 0.015, PLATE + 0.06, 96, 1, true), markMaterial, channelsIn([0]))
@@ -239,6 +244,7 @@ export const createElectronsScene = (canvas: HTMLCanvasElement, focus: number): 
   let last: Frame = { progress: 0, charges: null, covered: 0, stir: 0 }
   let drawnCharges: number[] | null | undefined
   let size = { width: 1, height: 1 }
+  let lit = { reach: Infinity, target: new Vector3(), lift: 0, charges: drawnCharges }
 
   const aim = ({ progress, covered }: Frame) => {
     const next = Math.max(1, shots.findIndex(({ at }) => at >= progress))
@@ -271,7 +277,15 @@ export const createElectronsScene = (canvas: HTMLCanvasElement, focus: number): 
     fog.near = distance * 0.75
     fog.far = distance * 2.2
 
-    const reach = distance * half * 1.7
+    light(target, distance * half * 1.7)
+  }
+
+  /** Shadows cost as much as the picture, so they are redrawn only once the view has moved a good way or something else has. */
+  const light = (target: Vector3, reach: number) => {
+    const moved = Math.abs(Math.log(reach / lit.reach)) > 0.15 || target.distanceTo(lit.target) > reach * 0.1
+    if (!moved && upper.position.y === lit.lift && drawnCharges === lit.charges) return
+    lit = { reach, target, lift: upper.position.y, charges: drawnCharges }
+    renderer.shadowMap.needsUpdate = true
     key.target.position.copy(target)
     key.position.copy(target).add(new Vector3(-0.62, 0.72, 0.62).multiplyScalar(reach * 2.5))
     Object.assign(key.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: reach * 0.1, far: reach * 6 })

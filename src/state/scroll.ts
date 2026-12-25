@@ -71,9 +71,18 @@ export const usePosition = (listener: Listener) => {
   }, [])
 }
 
-/** The same, for one chapter's own 0 to 1, including before it starts and after it ends. */
-export const useProgress = (id: ChapterId, listener: (progress: number) => void) =>
-  usePosition(() => listener(progressOf(id)))
+/** The same, for one chapter's own 0 to 1, held still before it starts and after it ends. */
+export const useProgress = (id: ChapterId, listener: (progress: number) => void) => {
+  const drawn = useRef<number | null>(null)
+  // Forget it after each render, before usePosition draws again.
+  useEffect(() => { drawn.current = null })
+  usePosition(() => {
+    const progress = progressOf(id)
+    if (progress === drawn.current) return
+    drawn.current = progress
+    listener(progress)
+  })
+}
 
 export const useActiveChapter = () => {
   const [chapter, setChapter] = useState<ChapterId | null>(null)
