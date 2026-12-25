@@ -1,4 +1,3 @@
-import { depthFor } from './btree'
 import { FIGURES } from './figures'
 import { fibreMs, greatCircleKm, type Place } from './geo'
 
@@ -50,9 +49,6 @@ export interface Timeline {
   flashIsLater: boolean
 }
 
-const TABLE_ROWS = 1e9
-const FAN_OUT = 200
-
 export const roundTripMs = (home: Place, server: Place) =>
   2 * (fibreMs(greatCircleKm(home, server), FIGURES.refractiveIndex.value, FIGURES.detour.value) + FIGURES.accessMs.value)
 
@@ -92,8 +88,8 @@ export const buildTimeline = (settings: Settings): Timeline => {
     bytes: ['Packing the order', ['encode', FIGURES.encodeMs.value]],
     glass: ['Glass, there', ['travel', roundTrip / 2]],
     crowd: ['Choosing a server', ['choose', FIGURES.balancerMs.value]],
-    once: ['Checking the order', ['check', FIGURES.serverMs.value]],
-    page: ['Finding the lamp', ['search', depthFor(TABLE_ROWS, FAN_OUT) * FIGURES.pageReadMs.value]],
+    once: ['Checking the order', ['check', FIGURES.serverMs.value + FIGURES.zoneTripMs.value]],
+    page: ['Finding the lamp', ['search', FIGURES.queryMs.value]],
     promise: ['Making a promise', ['flush', flushMs(settings)]],
     electrons: ['Trapping electrons', ['program', 0]],
     light: [
