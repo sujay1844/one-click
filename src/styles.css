@@ -84,6 +84,8 @@ svg text { font: 14px var(--mono); fill: var(--quiet); }
 .click-line { fill: none; stroke: var(--click); }
 .click-dot { fill: var(--click); }
 .hush { fill: var(--on); opacity: 0.14; }
+.hush.on-scope { fill: var(--ground); opacity: 0.2; }
+.click-dot { stroke: var(--ink); stroke-width: 2; }
 
 svg text.on-solid { fill: var(--ground); }
 code { font-family: var(--mono); font-size: 0.92em; white-space: nowrap; }

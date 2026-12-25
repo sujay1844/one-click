@@ -100,11 +100,12 @@ export const Switch = () => {
         <path ref={current} className="click-line" d={`M60 410 V${REST} M412 268 V410`} strokeWidth="7" />
         <path ref={blade} className="line" strokeWidth="9" />
         <circle ref={tip} className="click-dot" cx="412" r="14" />
-        <text x={TRACE.left} y="462">Voltage</text>
-        <text x={TRACE.left} y="616">First touch</text>
-        <text x={TRACE.right} y="616" textAnchor="end">{(WINDOW / 1000).toFixed(1)} ms</text>
+        <rect className="solid" x="0" y="432" width="480" height="200" />
+        <text className="on-solid" x={TRACE.left} y="462">Voltage</text>
+        <text className="on-solid" x={TRACE.left} y="616">First touch</text>
+        <text className="on-solid" x={TRACE.right} y="616" textAnchor="end">{(WINDOW / 1000).toFixed(1)} ms</text>
         <clipPath id="switch-reveal"><rect ref={reveal} x={TRACE.left - 20} y="460" height="140" width="0" /></clipPath>
-        <rect className="hush" x={traceX(0)} y={TRACE.high - 8} width={Math.min(TRACE.right, traceX(lockout)) - traceX(0)} height={TRACE.low - TRACE.high + 16} />
+        <rect className="hush on-scope" x={traceX(0)} y={TRACE.high - 8} width={Math.min(TRACE.right, traceX(lockout)) - traceX(0)} height={TRACE.low - TRACE.high + 16} />
         <path className="click-line" d={tracePath(edges)} strokeWidth="4" clipPath="url(#switch-reveal)" />
       </svg>
     </Chapter>
