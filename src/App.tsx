@@ -8,7 +8,10 @@ const Journey = lazy(load)
 export const App = () => {
   const started = useClick((state) => state.started)
   // Fetched while you look at the lamp, so it is there by the time you press Buy.
-  useEffect(() => void load(), [])
+  useEffect(() => {
+    void load()
+    void document.fonts.load('16px "Departure Mono"')
+  }, [])
   return (
     <main>
       <Shop />
