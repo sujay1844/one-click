@@ -11,7 +11,7 @@ import { Chapter } from '../ui/Chapter'
 import { Choice, Result } from '../ui/controls'
 import './Promise.css'
 
-const EARLIER: OrderRow[] = [{ id: 5, item: 'desk' }, { id: 6, item: 'sofa' }]
+const EARLIER: OrderRow[] = [{ id: 5, item: 'tawa' }, { id: 6, item: 'UPS' }]
 const YOURS: OrderRow = { id: 7, item: 'lamp' }
 const ORDERS = [...EARLIER, YOURS]
 const BEFORE = EARLIER.reduce((database, row) => acknowledge(flush(append(database, row)), row.id), createDatabase())
@@ -297,7 +297,7 @@ export const Promise = () => {
       screens={4}
       body={
         <>
-          <p>Memory forgets everything in a power cut. So before the shop says “confirmed”, its database adds your order to a log on a drive. The table itself is saved later.</p>
+          <p>Memory forgets everything in a power cut, and Bangalore has plenty of those. So before the shop says “confirmed”, its database adds your order to a log on a drive. The table itself is saved later.</p>
           <p>Each record has a checksum, a number worked out from its bytes, so a half-written one gives itself away. This is a small log on the same principle as PostgreSQL’s, not PostgreSQL itself.</p>
         </>
       }

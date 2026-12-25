@@ -181,7 +181,7 @@ export const Once = () => {
       body={
         <>
           <p>A double click, or a retry after a lost reply, can order two lamps. So the page gives each purchase a key, and the shop makes one order per key.</p>
-          <p>Someone else may want the last lamp too, and you can both read 1 before either writes 0. Locking the row makes the second buyer wait. So does an update that only runs if stock is above zero.</p>
+          <p>Someone in Koramangala may want the last lamp too, and you can both read 1 before either writes 0. Locking the row makes the second buyer wait. So does an update that only runs if stock is above zero.</p>
         </>
       }
       controls={

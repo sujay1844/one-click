@@ -15,7 +15,7 @@ const WIDE = { x: 720, y: 360, width: 1440 }
 /** Every shot lasts a whole number of beats, so the cuts land on the music. */
 const BEAT = 0.6
 
-// The same shopper in every shot, so the receipt adds up from one to the next. London, not wherever this computer is.
+// The same shopper in every shot, so the receipt adds up from one to the next. Bangalore, not wherever this computer is.
 const SHOPPER = { holdMs: 92, addressKnownBy: 'nobody' }
 
 const ease = (t) => t * t * (3 - 2 * t)
@@ -23,7 +23,7 @@ const mix = (from, to, t) => from + (to - from) * t
 
 /** One shot: a fresh copy of the page, a clock that only moves when a frame is taken, and a camera. */
 const openShot = async (browser, name) => {
-  const context = await browser.newContext({ viewport: VIEW, deviceScaleFactor: DENSITY, timezoneId: 'Europe/London' })
+  const context = await browser.newContext({ viewport: VIEW, deviceScaleFactor: DENSITY, timezoneId: 'Asia/Kolkata' })
   const page = await context.newPage()
   const frame = await browser.newPage({ viewport: { width: 1920, height: 1080 } })
   await page.clock.install()
@@ -143,8 +143,8 @@ const SHOTS = {
     await shot.run(0.2)
     shot.cue('press')
     await page.mouse.down()
-    // The same 546 ms the receipt adds up to, at the speed it happens.
-    const total = 545.923
+    // The same 416 ms the receipt adds up to, at the speed it happens.
+    const total = 416.475
     await shot.run(total / 1000, (t) => {
       shot.clock(`${(t * total).toFixed(6).padStart(10, '0')} ms`)
     })
@@ -154,7 +154,7 @@ const SHOTS = {
     shot.cue('lamp')
     shot.say('Press Buy, and the lamp comes on.', true)
     await shot.run(0.9)
-    shot.say('That took 546 milliseconds.')
+    shot.say('That took 416 milliseconds.')
     await shot.run(1.8)
   },
   '03-slower': async (shot) => {
@@ -162,7 +162,7 @@ const SHOTS = {
     const box = await page.locator('.buy').boundingBox()
     shot.at(box.x + box.width * 0.6, box.y + box.height * 0.6)
     shot.clock('000.000000 ms')
-    shot.say('A million times slower, it would last six days.')
+    shot.say('A million times slower, it would last almost five days.')
     await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.6)
     await shot.run(1.5)
     shot.cue('slow')
@@ -187,7 +187,7 @@ const SHOTS = {
     shot.cue('refused')
     await shot.run(1.9, undefined, { x: 615, y: 345, width: 1150 })
   },
-  '10-glass': layer('glass', 0.02, 0.98, 3, 'Light carries it across the Atlantic.', close(290, 640), 'whoosh'),
+  '10-glass': layer('glass', 0.02, 0.98, 3, 'Light carries it under the Bay of Bengal.', close(290, 640), 'whoosh'),
   '11-crowd': layer('crowd', 0.1, 1, 2.4, 'A load balancer picks a server.', close(560), 'tick'),
   '12-page': layer('page', 0.05, 1, 2.4, 'Three pages down, there is your lamp.', close(540), 'tick'),
   '13-pull': async (shot) => {

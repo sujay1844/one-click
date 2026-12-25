@@ -6,7 +6,7 @@ import { useClick } from '../state/store'
 import { Chapter } from '../ui/Chapter'
 import { Choice, Result } from '../ui/controls'
 
-const HOST = 'orders.lamp.example'
+const HOST = 'orders.deepa.example'
 const ADDRESS = '192.0.2.48'
 const COLUMNS = 12
 const CELL = { width: 38, height: 34 }
@@ -17,7 +17,7 @@ const STOPS = [
   { name: 'Resolver', y: 116 },
   { name: 'Root', y: 188 },
   { name: 'example', y: 260 },
-  { name: 'lamp.example', y: 332 },
+  { name: 'deepa.example', y: 332 },
 ]
 const ROUTES = { browser: [0], resolver: [0, 1, 0], nobody: [0, 1, 2, 1, 3, 1, 4, 1, 0] }
 const LINE_X = 130
@@ -49,7 +49,7 @@ export const Name = () => {
       title="The shop has a name, not an address"
       body={
         <>
-          <p>This page is loaded, but orders go to a different machine: <code>{HOST}</code>. To reach it, your browser needs a number, so it asks a resolver, which is a phone book run by your internet provider or someone like it.</p>
+          <p>This page is loaded, but orders go to a different machine: <code>{HOST}</code>. Deepa is Kannada for lamp. To reach it, your browser needs a number, so it asks a resolver, which is a phone book run by your internet provider or someone like it.</p>
           <p>If the resolver has never heard of the shop, it works backward through the name, asking who is in charge of each part.</p>
         </>
       }

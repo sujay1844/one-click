@@ -11,9 +11,9 @@ const HEADERS: Header[] = [
   [':method', 'POST'],
   [':scheme', 'https'],
   [':path', '/orders'],
-  [':authority', 'orders.lamp.example'],
+  [':authority', 'orders.deepa.example'],
   ['content-type', 'application/json'],
-  ['idempotency-key', 'a-lamp-for-you-0001'],
+  ['idempotency-key', 'ondu-lamp-kodi-0001'],
 ]
 const AS_TEXT = HEADERS.map(([name, value]) => `${name}: ${value}\r\n`).join('').length
 
@@ -31,7 +31,7 @@ const pack = (note: string, again: boolean) => {
 
 export const Bytes = () => {
   const handshake = useSession((state) => state.handshake)
-  const [note, setNote] = useState('Happy holidays')
+  const [note, setNote] = useState('Happy Deepavali')
   const [again, setAgain] = useState(false)
   const [sealed, setSealed] = useState<Sealed | null>(null)
   const [flipped, setFlipped] = useState<number | null>(null)

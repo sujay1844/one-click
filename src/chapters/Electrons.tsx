@@ -10,8 +10,8 @@ import { Action, Choice, Result, Slider } from '../ui/controls'
 import { createElectronsScene, type ElectronsScene } from './ElectronsScene'
 import './Electrons.css'
 
-const ORDER = 'Lamp, $48'
-const SEED = 2842
+const ORDER = 'Lamp 1499'
+const SEED = 3873
 const FOCUS = 7
 const PROGRAMMING = { from: 0.68, to: 0.94 }
 /** The share of each pulse spent adding charge. The rest is spent checking. */

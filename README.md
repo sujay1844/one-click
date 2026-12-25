@@ -10,7 +10,7 @@ The demo is 68 seconds, with sound. If it does not play here, [open the file](do
 
 | | |
 | --- | --- |
-| ![A metal contact bouncing inside a mouse switch, with its voltage drawn below](docs/media/switch.jpg)<br>**Mouse switch.** Metal bounces before it settles. | ![A globe with the order part of the way from London to Virginia](docs/media/ocean.jpg)<br>**Fiber.** The order crosses the Atlantic. |
+| ![A metal contact bouncing inside a mouse switch, with its voltage drawn below](docs/media/switch.jpg)<br>**Mouse switch.** Metal bounces before it settles. | ![A globe with the order part of the way from Bangalore to Singapore](docs/media/ocean.jpg)<br>**Fiber.** The order crosses the Bay of Bengal. |
 | ![A tree of database pages with a path down to product 500](docs/media/index.jpg)<br>**Index.** Three pages down to your lamp. | ![The order as bytes in memory and on a drive, above a button that says Pull the plug](docs/media/power-cut.jpg)<br>**Commit.** Pull the plug and see what survives. |
 | ![Rows of purple columns with four orange rings, the flash cells holding the order](docs/media/flash.jpg)<br>**Flash.** The order becomes trapped electrons. | ![Red, green and blue stripes, changing from the top down](docs/media/pixels.jpg)<br>**Screen.** The picture changes a row at a time. |
 

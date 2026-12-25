@@ -93,7 +93,7 @@ export const Ending = () => {
       <section className="sources ground-shop" aria-labelledby="sources-title">
         <h2 id="sources-title">Where the numbers come from</h2>
         <p>Your click is a plausible one, not a measured one. We timed your finger. Everything else comes from the sources below, or is a guess we have marked as one.</p>
-        <p>We left some things out. A real shop would also charge your card, which often takes longer than all of this, and would talk to more machines on the way.</p>
+        <p>We left some things out. A real shop would also wait for your UPI PIN, which takes longer than all of this, and would talk to more machines on the way.</p>
         <dl>
           {Object.values(FIGURES).map(({ what, value, unit, source, assumption }) => (
             <div key={what}>

@@ -59,16 +59,20 @@ export const drawGlobe = (canvas: HTMLCanvasElement, home: Place, server: Place,
   const label = (place: Place, other: Place) => {
     if (!visible(point(place))) return
     const [x, y] = projection(point(place))!
-    const [otherX] = projection(point(other))!
+    const [otherX, otherY] = projection(point(other))!
     const leftward = x < otherX
     context.font = '600 16px "Archivo Variable", sans-serif'
     const textWidth = context.measureText(place.name).width
-    const start = Math.max(8, Math.min(width - textWidth - 8, leftward ? x - textWidth - 16 : x + 16))
+    const beside = leftward ? x - textWidth - 16 : x + 16
+    // The picture fades out at its edges, so a label with no room beside its dot goes above or below it.
+    const edge = width * 0.07 + 6
+    const start = Math.max(edge, Math.min(width - textWidth - edge, beside))
+    const middle = start === beside ? y : y + (y < otherY ? -28 : 28)
     context.fillStyle = '#032a36'
-    context.fillRect(start - 6, y - 13, textWidth + 12, 26)
+    context.fillRect(start - 6, middle - 13, textWidth + 12, 26)
     context.fillStyle = COLORS.route
     context.textBaseline = 'middle'
-    context.fillText(place.name, start, y + 1)
+    context.fillText(place.name, start, middle + 1)
   }
   ;[home, server].forEach((place) => dot(point(place), 6, COLORS.route))
   label(home, server)

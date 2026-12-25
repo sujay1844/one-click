@@ -153,8 +153,8 @@ export const Crowd = () => {
       title="One server of many"
       body={
         <>
-          <p>Other people are shopping too, so the shop runs on many servers. A load balancer takes each request, yours included, and picks a server for it.</p>
-          <p>Pick one at random and some lines grow long while other servers sit idle. Pick two and join the shorter line, and most of that goes away. In theory, with servers 99% busy, the average time falls from 100 times the work to about 5.4. A third pick adds little.</p>
+          <p>Other people are shopping the Deepavali sale too, so the shop runs on many servers. A load balancer takes each request, yours included, and picks a server for it.</p>
+          <p>Pick one at random and some lines grow as long as Silk Board at 6 pm while other servers sit idle. Pick two and join the shorter line, and most of that goes away. In theory, with servers 99% busy, the average time falls from 100 times the work to about 5.4. A third pick adds little.</p>
         </>
       }
       controls={

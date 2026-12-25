@@ -4,7 +4,7 @@ import {
 } from '../src/engine/flash'
 import { createRandom } from '../src/engine/random'
 
-const TEXTS = ['', 'a', 'ab', 'Lamp, $48', 'Größe ½, 台灯 × 1, 💡', '\0\n\u007f', 'x'.repeat(1000)]
+const TEXTS = ['', 'a', 'ab', 'Lamp 1499', 'Größe ½, 台灯 × 1, 💡', '\0\n\u007f', 'x'.repeat(1000)]
 
 const randomText = (seed: number) => {
   const random = createRandom(seed)
@@ -31,11 +31,11 @@ describe('flash cells', () => {
   })
 
   it('puts three bits in a cell', () => {
-    expect(encodeText('Lamp, $48')).toHaveLength(24)
+    expect(encodeText('Lamp 1499')).toHaveLength(24)
   })
 
   it('only ever adds charge, and leaves a cell alone once it passes', () => {
-    const levels = encodeText('Lamp, $48')
+    const levels = encodeText('Lamp 1499')
     const { history, stoppedAt } = program(levels, 3)
     levels.forEach((level, cell) => {
       const charges = history.map((row) => row[cell])
@@ -54,10 +54,10 @@ describe('flash cells', () => {
 
 describe('leaking charge', () => {
   it('does no harm at first, then breaks the text', () => {
-    const charges = store('Lamp, $48')
-    expect(read(leak(charges, 0, 5))).toBe('Lamp, $48')
-    expect(read(leak(charges, 0.01, 5))).toBe('Lamp, $48')
-    expect(read(leak(charges, 0.3, 5))).not.toBe('Lamp, $48')
+    const charges = store('Lamp 1499')
+    expect(read(leak(charges, 0, 5))).toBe('Lamp 1499')
+    expect(read(leak(charges, 0.01, 5))).toBe('Lamp 1499')
+    expect(read(leak(charges, 0.3, 5))).not.toBe('Lamp 1499')
   })
 
   it('leaves every cell erased once all the charge is gone', () => {
@@ -65,7 +65,7 @@ describe('leaking charge', () => {
   })
 
   it('costs one bit when a cell slips by one level', () => {
-    const levels = encodeText('Lamp, $48')
+    const levels = encodeText('Lamp 1499')
     const slipped = levels.with(7, levels[7] - 1)
     const wrong = levelsToBytes(levels).reduce((sum, byte, i) => sum + bitsApart(byte.toString(2).padStart(8, '0'), levelsToBytes(slipped)[i].toString(2).padStart(8, '0')), 0)
     expect(wrong).toBe(1)
@@ -73,7 +73,7 @@ describe('leaking charge', () => {
 })
 
 describe('check bits', () => {
-  const bytes = new TextEncoder().encode('Lamp, $48')
+  const bytes = new TextEncoder().encode('Lamp 1499')
   const checks = checkBytes(bytes)
 
   it('changes nothing when nothing is wrong', () => {

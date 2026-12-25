@@ -31,7 +31,7 @@ export const Glass = () => {
       body={
         <>
           <p>Your order is now flashes of light in a strand of glass about as thick as a hair. Light travels through glass about a third slower than through empty space, and cables rarely take the straight line we draw here.</p>
-          <p>No one can write code that makes this part faster. The only fix is to move the shop closer to you.</p>
+          <p>No one can write code that makes this part faster. The only fix is to move the shop closer to you. From Bangalore, try Singapore and then Mumbai.</p>
         </>
       }
       controls={

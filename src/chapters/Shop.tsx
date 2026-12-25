@@ -45,7 +45,7 @@ export const Shop = () => {
           onClick={(event) => buy(event.timeStamp)}
           disabled={started}
         >
-          Buy <span>$48</span>
+          Buy <span>₹1,499</span>
         </button>
         {started
           ? <p className="held" role="status">You held the button for <strong>{settings.holdMs.toFixed(0)} ms</strong>. Time is now running a million times slower. Scroll to move it forward.</p>
