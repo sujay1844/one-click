@@ -9,7 +9,7 @@ export const DEFAULT_SETTINGS: Settings = {
   holdMs: FIGURES.holdMs.value,
   pollingHz: 125,
   busyMs: 24,
-  dnsCached: false,
+  addressKnownBy: 'resolver',
   warmConnection: false,
   home,
   server: defaultServer(home),

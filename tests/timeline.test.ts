@@ -3,7 +3,7 @@ import { formatMs, slowed } from '../src/engine/format'
 import { buildTimeline, CHAPTERS, phaseAt, type Settings } from '../src/engine/timeline'
 
 const settings: Settings = {
-  holdMs: 90, pollingHz: 1000, busyMs: 0, dnsCached: false, warmConnection: false,
+  holdMs: 90, pollingHz: 1000, busyMs: 0, addressKnownBy: 'resolver', warmConnection: false,
   home: { name: 'New York', lat: 40.71, lon: -74.01 }, server: { name: 'London', lat: 51.51, lon: -0.13 },
   doubleClick: false, useKeys: true, flush: true, drive: 'datacentre', plugPulled: false, refreshHz: 60,
 }
@@ -30,7 +30,7 @@ describe('timeline', () => {
 
   it('charges three round trips cold and one warm', () => {
     const { roundTrip } = buildTimeline(settings)
-    const setUp = total({ dnsCached: true }) - total({ warmConnection: true })
+    const setUp = total({ addressKnownBy: 'browser' }) - total({ warmConnection: true })
     expect(setUp).toBeGreaterThan(2 * roundTrip)
     expect(setUp).toBeLessThan(2 * roundTrip + 2)
   })

@@ -11,7 +11,8 @@ export interface Settings {
   holdMs: number
   pollingHz: 125 | 1000
   busyMs: number
-  dnsCached: boolean
+  /** Who already knows the shop’s address. */
+  addressKnownBy: 'browser' | 'resolver' | 'nobody'
   warmConnection: boolean
   home: Place
   server: Place
@@ -49,6 +50,8 @@ export interface Timeline {
   flashIsLater: boolean
 }
 
+const LOOKUP_MS = { browser: 0, resolver: FIGURES.dnsMs.value, nobody: FIGURES.dnsMissMs.value }
+
 /** Between two cities, before anyone's home connection is added. */
 export const backboneRoundTripMs = (from: Place, to: Place) =>
   2 * fibreMs(greatCircleKm(from, to), FIGURES.refractiveIndex.value, FIGURES.detour.value)
@@ -68,7 +71,7 @@ const flushMs = ({ flush, drive }: Settings) => {
 }
 
 export const buildTimeline = (settings: Settings): Timeline => {
-  const { holdMs, pollingHz, busyMs, dnsCached, warmConnection, home, server, refreshHz } = settings
+  const { holdMs, pollingHz, busyMs, addressKnownBy, warmConnection, home, server, refreshHz } = settings
   const roundTrip = roundTripMs(home, server)
   const flashIsLater = settings.drive === 'datacentre' || !settings.flush
 
@@ -82,7 +85,7 @@ export const buildTimeline = (settings: Settings): Timeline => {
     ],
     queue: ['Waiting in line', ['wait', busyMs]],
     target: ['Finding the button', ['hit', FIGURES.hitTestMs.value], ['handle', FIGURES.handlerMs.value]],
-    name: ['Looking up the address', ['ask', dnsCached || warmConnection ? 0 : FIGURES.dnsMs.value]],
+    name: ['Looking up the address', ['ask', warmConnection ? 0 : LOOKUP_MS[addressKnownBy]]],
     // TCP costs one round trip and TLS 1.3 costs another before the request can leave.
     secret: [
       'Agreeing on a secret',

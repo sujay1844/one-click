@@ -33,6 +33,7 @@ export const FIGURES = {
   hitTestMs: assumed(0.1, 'ms', 'Finding which element is under the pointer', 'We found no published figure. It depends on the page.'),
   handlerMs: assumed(2, 'ms', 'Running the shop page’s click handler', 'A small handler. Many real ones take far longer.'),
   dnsMs: assumed(15, 'ms', 'Asking a nearby resolver that already knows the answer', 'Measured medians run from 3 ms for an internet provider’s resolver to 34 ms for a distant public one.'),
+  dnsMissMs: assumed(60, 'ms', 'Asking a resolver that has to go and find out', 'Measured medians run from 24 to 156 ms, depending on the resolver.'),
   cryptoMs: assumed(0.3, 'ms', 'Key agreement and certificate checks', 'Small beside the round trips. Your browser runs a real one in this chapter.'),
   encodeMs: assumed(0.05, 'ms', 'Compressing and sealing the request', 'A few hundred bytes takes very little work.'),
   refractiveIndex: measured(1.4682, '', 'How many times slower light is in fiber than in empty space', {
