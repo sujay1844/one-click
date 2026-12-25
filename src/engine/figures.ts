@@ -67,6 +67,13 @@ export const FIGURES = {
   }),
   flushDatacentreMs: measured(0.024, 'ms', 'Flushing the log to a drive with backup power', FLUSH_TEST),
   flushConsumerMs: measured(1.643, 'ms', 'Flushing the log to a fast consumer drive', FLUSH_TEST),
+  layers: measured(321, '', 'Layers of cells in a current flash chip', {
+    title: 'TrendForce on SK hynix, November 2024',
+    url: 'https://www.trendforce.com/news/2024/11/21/news-sk-hynix-begins-mass-production-of-worlds-first-321-layer-nand-flash/',
+  }),
+  programVolts: measured(15, ' V', 'Roughly what it takes to push electrons into a cell', {
+    title: 'Cai and others, Error Characterization in Flash-Memory-Based Solid-State Drives', url: 'https://arxiv.org/pdf/1706.08642',
+  }),
   programMs: measured(1, 'ms', 'Programming one row of flash cells', FLASH_SURVEY),
   renderMs: assumed(3, 'ms', 'Style, layout and paint for one small change', 'It depends on the page.'),
   display60Ms: measured(34.8, 'ms', 'From an app drawing to light leaving a 60 Hz screen', LATENCY_STUDY),

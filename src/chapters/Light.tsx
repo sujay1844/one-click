@@ -34,6 +34,7 @@ export const Light = () => {
   useEffect(() => {
     if (!nearby) return
     const scene = createPixelScene(screen.current!)
+    if (!scene) return
     pixels.current = scene
     draw(progressOf('light'))
     const observer = new ResizeObserver(() => { scene.resize(); draw(progressOf('light')) })

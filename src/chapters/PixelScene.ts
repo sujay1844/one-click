@@ -5,12 +5,12 @@ import { createLampScene } from './LampScene'
 const photograph = (width: number, height: number, amount: number) => {
   const source = document.createElement('canvas')
   const lamp = createLampScene(source, { framing: 'centered', size: [width, height] })
-  lamp.light(amount)
+  lamp?.light(amount)
   const copy = document.createElement('canvas')
   copy.width = source.width
   copy.height = source.height
   copy.getContext('2d')!.drawImage(source, 0, 0)
-  lamp.dispose()
+  lamp?.dispose()
   const texture = new CanvasTexture(copy)
   texture.magFilter = NearestFilter
   texture.generateMipmaps = false
@@ -45,7 +45,9 @@ const FRAGMENT = /* glsl */ `
 `
 
 export const createPixelScene = (canvas: HTMLCanvasElement) => {
-  const renderer = new WebGLRenderer({ canvas })
+  const context = canvas.getContext('webgl2')
+  if (!context) return null
+  const renderer = new WebGLRenderer({ canvas, context })
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
   const uniforms = {
     before: { value: null as CanvasTexture | null },

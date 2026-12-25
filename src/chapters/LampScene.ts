@@ -1,6 +1,6 @@
 import {
   ACESFilmicToneMapping, AmbientLight, Color, CylinderGeometry, DirectionalLight, DoubleSide, Group, LatheGeometry, Mesh,
-  MeshStandardMaterial, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, PointLight, Scene, SphereGeometry,
+  MeshStandardMaterial, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PointLight, Scene, SphereGeometry,
   SpotLight, Vector2, WebGLRenderer,
 } from 'three'
 
@@ -24,11 +24,13 @@ interface Options {
   size?: [width: number, height: number]
 }
 
-export const createLampScene = (canvas: HTMLCanvasElement, { lamps = 1, framing = 'beside-copy', size }: Options = {}): LampScene => {
-  const renderer = new WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: Boolean(size) })
+export const createLampScene = (canvas: HTMLCanvasElement, { lamps = 1, framing = 'beside-copy', size }: Options = {}): LampScene | null => {
+  const context = canvas.getContext('webgl2', { antialias: true, preserveDrawingBuffer: Boolean(size) })
+  if (!context) return null
+  const renderer = new WebGLRenderer({ canvas, context })
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
   renderer.shadowMap.enabled = true
-  renderer.shadowMap.type = PCFSoftShadowMap
+  renderer.shadowMap.type = PCFShadowMap
   renderer.toneMapping = ACESFilmicToneMapping
 
   const scene = new Scene()

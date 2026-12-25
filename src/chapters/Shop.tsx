@@ -10,6 +10,7 @@ export const Shop = () => {
 
   useEffect(() => {
     const lamp = createLampScene(canvas.current!)
+    if (!lamp) return
     const observer = new ResizeObserver(lamp.resize)
     observer.observe(canvas.current!)
     return () => { observer.disconnect(); lamp.dispose() }

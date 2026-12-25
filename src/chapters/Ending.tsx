@@ -35,6 +35,7 @@ export const Ending = () => {
   useEffect(() => {
     if (!nearby) return
     const scene = createLampScene(canvas.current!, { lamps: outcome === 'charged-twice' ? 2 : 1 })
+    if (!scene) return
     scene.light(lit)
     lamp.current = scene
     const observer = new ResizeObserver(scene.resize)
