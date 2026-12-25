@@ -34,9 +34,10 @@ describe('requests in the fleet', () => {
 
   it('keeps stays far shorter with two choices than with one or with turns', () => {
     const stay = (policy: Policy) => meanStay(simulateFleet({ ...FLEET, policy, steps: 60000 }), FLEET.finishChance)
-    expect(stay('two-choices')).toBeLessThan(stay('round-robin'))
-    expect(stay('round-robin')).toBeLessThan(stay('random'))
-    expect(stay('two-choices')).toBeLessThan(stay('random') / 2.5)
+    const [twoChoices, turns, random] = [stay('two-choices'), stay('round-robin'), stay('random')]
+    expect(twoChoices).toBeLessThan(turns)
+    expect(turns).toBeLessThan(random)
+    expect(twoChoices).toBeLessThan(random / 2.5)
   })
 
   it('leaves the past alone when a server dies, and sends a lost request again', () => {

@@ -58,4 +58,4 @@ npm run e2e
 
 The unit tests cover the engine. The browser tests play the whole journey in Chrome, WebKit, Firefox and an iPhone-sized screen, and check every layer for accessibility problems. They need `npx playwright install webkit firefox` once.
 
-`npm run film` renders the demo video frame by frame from a running dev server.
+`npm run film` renders the demo video, picture and sound, from a running dev server. The shot list is in [`film.mjs`](scripts/film.mjs). Set `FPS=60` for the final version and `LINK=your-address` to show the address on the last shot.
