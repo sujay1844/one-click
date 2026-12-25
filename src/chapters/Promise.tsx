@@ -182,7 +182,7 @@ const Scene = ({ waits, backup, outage, stage, onPress }: SceneProps) => {
   const buttonLabel = !outage ? 'Pull the plug' : stage === 0 ? 'Power off' : stage < FINISHED ? 'Restarting' : 'Undo the power cut'
 
   return (
-    <svg viewBox="0 0 480 640" className="fill" role="img" aria-label="Your order as a row of bytes in memory, copied down to a drive, with the reply going back to your screen. A power plug sits at the bottom.">
+    <svg viewBox="0 0 480 640" className="fill" role="group" aria-label="Your order as a row of bytes in memory, copied down to a drive, with the reply going back to your screen. A power plug sits at the bottom.">
       <text x={LEFT} y={SCREEN.y + 31}>Your screen</text>
       <rect className="part" {...SCREEN} strokeDasharray="5 5" />
       <text x={SCREEN.x + SCREEN.width / 2} y={SCREEN.y + 31} textAnchor="middle">{outage ? 'No reply' : 'Waiting'}</text>

@@ -14,7 +14,7 @@ npm install
 npm run dev
 ```
 
-It is a static site. `npm run build` writes it to `dist/`, and any static host will serve it. There is no backend, no tracking and no network request after the page loads.
+It is a static site. `npm run build` writes it to `dist/`, and any static host will serve it. When you know the address it will live at, make `og:image` in `index.html` a full URL, or link previews will have no picture. There is no backend, no tracking and no network request after the page loads.
 
 ## What is real
 
