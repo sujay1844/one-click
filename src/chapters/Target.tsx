@@ -62,7 +62,7 @@ export const Target = () => {
       title="The browser works out what you hit"
       body={
         <>
-          <p>The mouse only reported movement. The browser knows where the pointer ended up, so it looks through the page to find what is on top there.</p>
+          <p>The mouse only reported movement and buttons. The browser knows where the pointer ended up, so it looks through the page to find what is on top there.</p>
           <p>Then it announces the click to every element that contains the button, from the outside in, and again from the inside out. Any of them can listen, and any of them can stop it.</p>
         </>
       }

@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
+import { encodeQuery } from '../src/engine/dns'
 import { fibreMs, greatCircleKm, vacuumMs } from '../src/engine/geo'
 import { encodeFrame, encodeHeaders, encodeInteger, FLAG, FRAME, type Header } from '../src/engine/http2'
+import { FIGURES } from '../src/engine/figures'
+import { backboneRoundTripMs } from '../src/engine/timeline'
 
 const hex = (bytes: number[]) => Buffer.from(bytes).toString('hex')
 
@@ -46,5 +49,37 @@ describe('distance', () => {
   it('never beats light in a vacuum', () => {
     const km = greatCircleKm(newYork, london)
     expect(fibreMs(km, 1.468, 1)).toBeCloseTo(vacuumMs(km) * 1.468)
+  })
+})
+
+describe('dns', () => {
+  it('matches the worked query in RFC 8484', () => {
+    expect(Buffer.from(encodeQuery('www.example.com', 0).bytes).toString('base64url')).toBe('AAABAAABAAAAAAAAA3d3dwdleGFtcGxlA2NvbQAAAQAB')
+  })
+})
+
+describe('round trips', () => {
+  const at = (lat: number, lon: number) => ({ name: '', lat, lon })
+  const newYork = at(40.71, -74.01), london = at(51.51, -0.13), sanFrancisco = at(37.77, -122.42), washington = at(38.9, -77.04)
+
+  // Averages published by WonderNetwork, read on 25 December 2026.
+  it.each([
+    ['New York to London', newYork, london, 70],
+    ['San Francisco to Washington', sanFrancisco, washington, 67.7],
+    ['New York to San Francisco', newYork, sanFrancisco, 62.4],
+    ['San Francisco to Tokyo', sanFrancisco, at(35.68, 139.69), 104.2],
+    ['London to Singapore', london, at(1.35, 103.82), 162.7],
+    ['Mumbai to Washington', at(19.08, 72.88), washington, 212.5],
+    ['London to Sydney', london, at(-33.87, 151.21), 267.8],
+  ])('%s is within 30%% of the measured time', (_, from, to, measured) => {
+    const ratio = backboneRoundTripMs(from, to) / measured
+    expect(ratio).toBeGreaterThan(0.7)
+    expect(ratio).toBeLessThan(1.3)
+  })
+})
+
+describe('figures', () => {
+  it('all have a source or admit to being an assumption', () => {
+    for (const { source, assumption } of Object.values(FIGURES)) expect(Boolean(source) !== Boolean(assumption)).toBe(true)
   })
 })

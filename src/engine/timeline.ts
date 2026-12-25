@@ -49,8 +49,12 @@ export interface Timeline {
   flashIsLater: boolean
 }
 
+/** Between two cities, before anyone's home connection is added. */
+export const backboneRoundTripMs = (from: Place, to: Place) =>
+  2 * fibreMs(greatCircleKm(from, to), FIGURES.refractiveIndex.value, FIGURES.detour.value)
+
 export const roundTripMs = (home: Place, server: Place) =>
-  2 * (fibreMs(greatCircleKm(home, server), FIGURES.refractiveIndex.value, FIGURES.detour.value) + FIGURES.accessMs.value)
+  backboneRoundTripMs(home, server) + FIGURES.accessRoundTripMs.value + FIGURES.wifiMs.value
 
 const outcomeOf = ({ flush, plugPulled, doubleClick, useKeys }: Settings): Outcome => {
   if (plugPulled && !flush) return 'lost'

@@ -90,6 +90,10 @@ code { font-family: var(--mono); font-size: 0.92em; white-space: nowrap; }
 .face { fill: var(--ground); stroke: var(--on); stroke-width: 2; stroke-linejoin: round; }
 .ghost { fill: var(--on); fill-opacity: 0.08; stroke: var(--on); stroke-width: 2; stroke-dasharray: 5 5; }
 
+.pick { display: grid; grid-template-columns: 1fr 1fr; align-items: center; font-weight: 600; }
+.pick select { min-height: 44px; padding: 0 10px; border: 2px solid var(--on); border-radius: 0; background: var(--ground); color: var(--on); font: inherit; cursor: pointer; }
+canvas.fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+
 @media (max-width: 860px) {
   .product { bottom: 88px; }
   .chapter { height: auto; min-height: calc(var(--screens) * 70vh); display: grid; }

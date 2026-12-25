@@ -7,8 +7,6 @@ export interface Figure {
   assumption?: string
 }
 
-const figure = (value: number, unit: string, what: string): Figure => ({ value, unit, what, source: null })
-
 const measured = (value: number, unit: string, what: string, source: { title: string; url: string }): Figure => ({ value, unit, what, source })
 
 const assumed = (value: number, unit: string, what: string, assumption: string): Figure => ({ value, unit, what, source: null, assumption })
@@ -34,12 +32,18 @@ export const FIGURES = {
   osInputMs: measured(1, 'ms', 'The operating system passing the event to an app', LATENCY_STUDY),
   hitTestMs: assumed(0.1, 'ms', 'Finding which element is under the pointer', 'We found no published figure. It depends on the page.'),
   handlerMs: assumed(2, 'ms', 'Running the shop page’s click handler', 'A small handler. Many real ones take far longer.'),
-  dnsMs: figure(20, 'ms', 'Asking a nearby resolver that already knows the answer'),
-  cryptoMs: figure(0.3, 'ms', 'Key agreement and certificate checks'),
-  encodeMs: figure(0.05, 'ms', 'Compressing and sealing the request'),
-  refractiveIndex: figure(1.468, '', 'How much slower light is in fiber'),
-  detour: figure(1.5, '×', 'How much longer the cable is than the straight line'),
-  accessMs: figure(4, 'ms', 'Wi-Fi and the last mile, each way'),
+  dnsMs: assumed(15, 'ms', 'Asking a nearby resolver that already knows the answer', 'Measured medians run from 3 ms for an internet provider’s resolver to 34 ms for a distant public one.'),
+  cryptoMs: assumed(0.3, 'ms', 'Key agreement and certificate checks', 'Small beside the round trips. Your browser runs a real one in this chapter.'),
+  encodeMs: assumed(0.05, 'ms', 'Compressing and sealing the request', 'A few hundred bytes takes very little work.'),
+  refractiveIndex: measured(1.4682, '', 'How many times slower light is in fiber than in empty space', {
+    title: 'Corning SMF-28e+ data sheet', url: 'https://img-en.fs.com/file/datasheet/corning-smf-28eplus-33175.pdf',
+  }),
+  detour: assumed(1.6, '×', 'How much longer the real path is than the straight line', 'Fitted to published round trips between eight pairs of cities. Real paths range from 1.3 to 2.7 times.'),
+  accessRoundTripMs: measured(10, 'ms', 'There and back over a home fiber connection to a nearby server', {
+    title: 'FCC, Measuring Broadband America (2023)',
+    url: 'https://data.fcc.gov/download/measuring-broadband-america/2023/2023-Fixed-Measuring-Broadband-America-Report.pdf',
+  }),
+  wifiMs: assumed(3, 'ms', 'Your Wi-Fi', 'The median on a large campus network. We found no good study of homes.'),
   balancerMs: assumed(0.1, 'ms', 'A load balancer choosing a server', 'Published figures run from about 0.03 ms to 0.4 ms, depending on the proxy and how busy it is.'),
   serverMs: assumed(2, 'ms', 'The shop’s own code', 'It depends entirely on the shop.'),
   zoneTripMs: measured(0.3, 'ms', 'A round trip between two machines in one data center zone', {

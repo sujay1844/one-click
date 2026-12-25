@@ -1,6 +1,9 @@
 import { create } from 'zustand'
+import { defaultServer, guessHome } from '../engine/cities'
 import { FIGURES } from '../engine/figures'
 import { buildTimeline, type Settings, type Timeline } from '../engine/timeline'
+
+const home = guessHome(Intl.DateTimeFormat().resolvedOptions().timeZone, new Date().getTimezoneOffset())
 
 export const DEFAULT_SETTINGS: Settings = {
   holdMs: FIGURES.holdMs.value,
@@ -8,8 +11,8 @@ export const DEFAULT_SETTINGS: Settings = {
   busyMs: 24,
   dnsCached: false,
   warmConnection: false,
-  home: { name: 'New York', lat: 40.71, lon: -74.01 },
-  server: { name: 'London', lat: 51.51, lon: -0.13 },
+  home,
+  server: defaultServer(home),
   doubleClick: false,
   useKeys: true,
   flush: true,

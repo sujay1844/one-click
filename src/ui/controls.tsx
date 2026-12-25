@@ -47,6 +47,25 @@ export const Choice = <T extends string | number | boolean>({ label, value, opti
   )
 }
 
+interface PickProps {
+  label: string
+  value: string
+  options: string[]
+  onChange: (value: string) => void
+}
+
+export const Pick = ({ label, value, options, onChange }: PickProps) => {
+  const id = useId()
+  return (
+    <div className="pick">
+      <label htmlFor={id}>{label}</label>
+      <select id={id} value={value} onChange={(event) => onChange(event.target.value)}>
+        {options.map((option) => <option key={option}>{option}</option>)}
+      </select>
+    </div>
+  )
+}
+
 export const Action = ({ onClick, disabled, children }: { onClick: () => void; disabled?: boolean; children: ReactNode }) => (
   <button type="button" className="action" onClick={onClick} disabled={disabled}>{children}</button>
 )
