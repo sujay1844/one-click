@@ -143,6 +143,7 @@ test('asks the network for nothing once the page has loaded', async ({ page }) =
   await page.goto('/', { waitUntil: 'networkidle' })
   page.on('request', (request) => requests.push(request.url()))
   await page.getByRole('button', { name: /Buy/ }).click()
+  await expect(page.locator('#ending')).toBeAttached()
   for (const id of [...CHAPTERS, 'ending']) await goTo(page, id)
   expect(requests).toEqual([])
 })

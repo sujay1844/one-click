@@ -22,7 +22,7 @@
 
 @media (max-width: 860px) {
   .ending { height: auto; min-height: 100dvh; padding: 48dvh var(--gutter) 150px; }
-  .ending canvas { height: 72dvh; }
+  .ending canvas { height: 72dvh; mask-image: linear-gradient(#000 60%, transparent); }
   .ending-copy { position: relative; left: auto; top: auto; transform: none; width: auto; }
   .to-scale { left: 0; right: 0; bottom: 60px; }
   .to-scale-parts { font-size: 0; }
