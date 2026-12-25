@@ -60,7 +60,7 @@ test('works from the keyboard and times the key press', async ({ page, isMobile 
 test('an open connection takes the secret off the receipt', async ({ page }) => {
   await buy(page)
   await goTo(page, 'secret')
-  await page.locator('#secret').getByText('Already open').click()
+  await page.locator('#secret').getByLabel('Already open').check()
   await expect(page.locator('#secret').getByText(/so you skip all of this/)).toBeVisible()
 })
 
@@ -93,11 +93,13 @@ test('has no accessibility violations in any layer', async ({ page, browserName 
   test.skip(browserName !== 'chromium', 'one engine is enough')
   test.slow()
   await buy(page)
+  const found: string[] = []
   for (const id of [...CHAPTERS, 'ending']) {
     await goTo(page, id, 0.95)
     const { violations } = await new AxeBuilder({ page }).include(`#${id}`).analyze()
-    expect(violations.map(({ id: rule, nodes }) => `${id}: ${rule}: ${nodes[0].html.slice(0, 120)}`)).toEqual([])
+    found.push(...violations.flatMap(({ id: rule, nodes }) => nodes.map(({ html, any }) => `${id}: ${rule}: ${html.slice(0, 90)} ${any[0]?.message ?? ''}`)))
   }
+  expect(found).toEqual([])
 })
 
 test('never scrolls sideways', async ({ page }) => {

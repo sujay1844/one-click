@@ -76,7 +76,7 @@ export const Name = () => {
         ))}
         <circle ref={dot} className="click-dot" cx={LINE_X} r="11" />
         {packet.fields.map((candidate) => (
-          <g key={candidate.start} className="bytes" role="button" tabIndex={0} aria-label={`${candidate.name}: ${candidate.meaning}`}
+          <g key={candidate.start} className="bytes" role="button" tabIndex={0} aria-label={`${hex.slice(candidate.start, candidate.end).join('')} ${candidate.name}: ${candidate.meaning}`}
             onClick={() => setPicked(candidate)} onFocus={() => setPicked(candidate)}>
             {hex.slice(candidate.start, candidate.end).map((byte, offset) => {
               const index = candidate.start + offset

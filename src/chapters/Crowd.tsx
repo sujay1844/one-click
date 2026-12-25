@@ -127,6 +127,7 @@ export const Crowd = () => {
     servers.current.forEach((group, server) => {
       group!.setAttribute('aria-pressed', String(kills.some((kill) => kill.server === server && kill.step <= now)))
       group!.querySelector('text')!.textContent = String(lengths[server])
+      group!.setAttribute('aria-label', `Stop server ${server + 1}, ${lengths[server]} in line`)
     })
   }
   useProgress('crowd', draw)
@@ -182,7 +183,7 @@ export const Crowd = () => {
         {Array.from({ length: SERVERS }, (_, server) => (
           <g
             key={server} ref={(group) => { servers.current[server] = group }} className="crowd-server"
-            role="button" tabIndex={0} aria-pressed="false" aria-label={`Stop server ${server + 1}`}
+            role="button" tabIndex={0} aria-pressed="false"
             onClick={() => toggle(server)} onKeyDown={(event) => onKey(event, server)}
           >
             <rect className="reach" x={serverX(server) - 28} y="150" width="56" height="446" />
