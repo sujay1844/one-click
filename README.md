@@ -6,7 +6,7 @@ The lamp switches on when your order is confirmed. Whether it stays on depends o
 
 [![Try it live](https://img.shields.io/badge/Try_it_live-ff5a1f?style=for-the-badge)](https://one-click-neon.vercel.app)
 
-https://github.com/user-attachments/assets/02e0bc4e-6f36-4ba0-bca8-49132138e2e7
+https://github.com/user-attachments/assets/119878bb-0bf1-4869-8dde-4c8a6289a175
 
 The demo is 68 seconds, with sound. If it does not play here, [open the file](docs/media/one-click.mp4).
 
@@ -26,7 +26,7 @@ npm install
 npm run dev
 ```
 
-It is a static site. `npm run build` writes it to `dist/`, and any static host will serve it. If you host your own copy, change the `og:image` address in `index.html`. The live one is on Vercel, and `vercel deploy --prod` updates it. There is no backend, no tracking and no network request after the page loads.
+It is a static site. `npm run build` writes it to `dist/`, and any static host will serve it. If you host your own copy, change the `og:image` address in `index.html`. The live one is on Vercel, and every push to `main` updates it. There is no backend, no tracking and no network request after the page loads.
 
 ## What is real
 
