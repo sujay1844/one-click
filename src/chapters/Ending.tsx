@@ -4,6 +4,7 @@ import { formatMs, slowed } from '../engine/format'
 import type { Outcome, Timeline } from '../engine/timeline'
 import { useClick } from '../state/store'
 import { Action, Result } from '../ui/controls'
+import { SourceLink } from '../ui/SourceLink'
 import { useNearby } from '../ui/useNearby'
 import { createLampScene, type LampScene } from './LampScene'
 import './Ending.css'
@@ -103,6 +104,7 @@ export const Ending = () => {
             </div>
           ))}
         </dl>
+        <footer><SourceLink /></footer>
       </section>
     </>
   )
