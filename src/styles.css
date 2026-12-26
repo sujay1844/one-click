@@ -30,7 +30,10 @@ button { font: inherit; color: inherit; }
 
 .shop { position: relative; height: 100dvh; min-height: 560px; overflow: hidden; }
 .shop canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.shop-name { position: absolute; top: 28px; left: var(--gutter); font-weight: 700; font-stretch: 125%; }
+.shop-name { position: absolute; top: 19px; left: var(--gutter); display: flex; align-items: center; font-weight: 700; font-stretch: 125%; }
+.shop-name a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--quiet); }
+.shop-name a:hover { color: var(--on); }
+.shop-name a:focus-visible { outline-offset: -5px; }
 .product { position: absolute; left: var(--gutter); bottom: clamp(32px, 9vh, 96px); width: min(330px, calc(100% - 2 * var(--gutter))); }
 .product h1 { font-size: clamp(72px, 11vw, 168px); line-height: 0.82; font-weight: 800; font-stretch: 62%; letter-spacing: -0.02em; margin-bottom: 20px; }
 .fine, .held { margin-top: 14px; font-size: 15px; color: var(--quiet); }

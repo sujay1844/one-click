@@ -30,6 +30,14 @@ test('nothing below the shop exists until you press Buy', async ({ page }) => {
   await expect(page.getByText(/You held the button for/)).toBeVisible()
 })
 
+test('links to the source without leaving the shop', async ({ page }) => {
+  await page.goto('/')
+  const link = page.getByRole('link', { name: /GitHub/ })
+  await expect(link).toBeVisible()
+  await expect(link).toHaveAttribute('href', 'https://github.com/sujay1844/one-click')
+  await expect(link).toHaveAttribute('target', '_blank')
+})
+
 test('time only moves forward as you scroll, through every layer, without errors', async ({ page }) => {
   const errors = watchForErrors(page)
   await buy(page)
