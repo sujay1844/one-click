@@ -4,7 +4,7 @@ Press Buy on a lamp. Then scroll, and follow that click a million times slower, 
 
 The lamp switches on when your order is confirmed. Whether it stays on depends on what you did along the way.
 
-[![Try it live](https://img.shields.io/badge/Try_it_live-ff5a1f?style=for-the-badge)](https://one-click-neon.vercel.app)
+[![Try it live](docs/media/try-it-live.svg)](https://one-click-neon.vercel.app)
 
 https://github.com/user-attachments/assets/119878bb-0bf1-4869-8dde-4c8a6289a175
 
