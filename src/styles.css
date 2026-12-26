@@ -117,7 +117,9 @@ svg text.strong { fill: var(--on); font-size: 16px; }
 }
 
 @media (max-width: 860px) {
-  .product { bottom: 88px; }
+  .product { bottom: 64px; }
+  /* Room for what it says after you buy, so the button stays under your finger. */
+  .fine, .held { min-height: 4.5em; }
   .chapter { height: auto; min-height: calc(var(--screens) * 70vh); display: grid; }
   .stage { position: static; height: auto; overflow: visible; }
   .scene { position: sticky; z-index: 1; inset: 0 auto auto 0; height: 46dvh; background: var(--ground); }

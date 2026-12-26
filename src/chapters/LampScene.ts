@@ -1,7 +1,7 @@
 import {
   ACESFilmicToneMapping, AmbientLight, Color, CylinderGeometry, DirectionalLight, DoubleSide, Group, LatheGeometry, Mesh,
   MeshStandardMaterial, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PointLight, Scene, SphereGeometry,
-  SpotLight, Vector2, WebGLRenderer,
+  SpotLight, Vector2, Vector3, WebGLRenderer,
 } from 'three'
 
 const GROUND = new Color('#e3e8ec')
@@ -20,11 +20,13 @@ interface Options {
   lamps?: 1 | 2
   /** Leave room for copy beside the lamp, or put it in the middle of the picture. */
   framing?: 'beside-copy' | 'centered'
+  /** On a tall screen, the pixels down the canvas that the lamp has to itself. */
+  gap?: () => [top: number, bottom: number]
   /** For a canvas that is not on the page. */
   size?: [width: number, height: number]
 }
 
-export const createLampScene = (canvas: HTMLCanvasElement, { lamps = 1, framing = 'beside-copy', size }: Options = {}): LampScene | null => {
+export const createLampScene = (canvas: HTMLCanvasElement, { lamps = 1, framing = 'beside-copy', gap, size }: Options = {}): LampScene | null => {
   const context = canvas.getContext('webgl2', { antialias: true, preserveDrawingBuffer: Boolean(size) })
   if (!context) return null
   const renderer = new WebGLRenderer({ canvas, context })
@@ -113,7 +115,15 @@ export const createLampScene = (canvas: HTMLCanvasElement, { lamps = 1, framing 
     // Slide the picture, not the camera, so the lamp stays square-on beside the copy.
     if (framing === 'centered') camera.clearViewOffset()
     else if (aspect >= 0.8) camera.setViewOffset(width, height, -width * (lamps === 2 ? 0.07 : 0.12), 0, width, height)
-    else camera.setViewOffset(width, height, 0, height * 0.14, width, height)
+    else if (!gap) camera.setViewOffset(width, height, 0, height * 0.14, width, height)
+    else {
+      camera.clearViewOffset()
+      camera.updateMatrixWorld()
+      const [top, bottom] = gap()
+      const [tip, foot] = [new Vector3(0, 3.11, 0), new Vector3(0, 0, 0.82)].map((point) => (height * (1 - point.project(camera).y)) / 2)
+      const scale = Math.min(1, (bottom - top) / (foot - tip))
+      camera.setViewOffset(width * scale, height * scale, (width * (scale - 1)) / 2, foot * scale - bottom, width, height)
+    }
     camera.updateProjectionMatrix()
     render()
   }

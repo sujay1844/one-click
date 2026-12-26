@@ -4,15 +4,20 @@ import { createLampScene } from './LampScene'
 
 export const Shop = () => {
   const canvas = useRef<HTMLCanvasElement>(null)
+  const name = useRef<HTMLElement>(null)
+  const product = useRef<HTMLDivElement>(null)
   const pressedAt = useRef<number | null>(null)
   const [pressing, setPressing] = useState(false)
   const { started, start, settings } = useClick()
 
   useEffect(() => {
-    const lamp = createLampScene(canvas.current!)
+    const lamp = createLampScene(canvas.current!, {
+      gap: () => [name.current!.offsetTop + name.current!.offsetHeight, product.current!.offsetTop - 12],
+    })
     if (!lamp) return
     const observer = new ResizeObserver(lamp.resize)
     observer.observe(canvas.current!)
+    observer.observe(product.current!)
     return () => { observer.disconnect(); lamp.dispose() }
   }, [])
 
@@ -31,7 +36,7 @@ export const Shop = () => {
   return (
     <section className="shop ground-shop" aria-labelledby="shop-title">
       <canvas ref={canvas} aria-label="A black desk lamp with a domed shade, switched off" role="img" />
-      <header className="shop-name">
+      <header ref={name} className="shop-name">
         One Click
         <a href="https://github.com/sujay1844/one-click" target="_blank" rel="noreferrer" aria-label="Source code on GitHub (opens in a new tab)">
           <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
@@ -39,7 +44,7 @@ export const Shop = () => {
           </svg>
         </a>
       </header>
-      <div className="product">
+      <div ref={product} className="product">
         <h1 id="shop-title">Lamp</h1>
         <p>It switches on when your order is confirmed.</p>
         <button
