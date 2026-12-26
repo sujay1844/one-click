@@ -6,3 +6,5 @@ playwright-report
 *.log
 shots
 one-click-demo.mp4
+.vercel
+.env*
